@@ -1,0 +1,4 @@
+job-camke:
+  script: "cmake ."
+job-make:
+  script: "make"

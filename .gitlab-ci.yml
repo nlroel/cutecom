@@ -1,4 +1,4 @@
-job-camke:
-  script: "cmake ."
-job-make:
-  script: "make"
+job01:
+  script: 
+    - cmake .
+    - make

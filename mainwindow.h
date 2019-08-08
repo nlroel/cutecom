@@ -95,6 +95,7 @@ private:
     void toggleLogging(bool start);
     void fillLineTerminationChooser(const Settings::LineTerminator setting = Settings::LF);
     void fillProtocolChooser(const Settings::Protocol setting = Settings::PLAIN);
+    void fillCrcChooser();
     void killSz();
     void switchSession(const QString &session);
     void updateCommandHistory();

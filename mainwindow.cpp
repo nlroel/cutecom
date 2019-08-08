@@ -151,6 +151,8 @@ MainWindow::MainWindow(QWidget *parent, const QString &session)
 
     fillProtocolChooser(m_settings->getProtocol());
 
+    fillCrcChooser();
+
     m_spinner_chardelay->setValue(m_settings->getCharacterDelay());
     connect(m_spinner_chardelay, static_cast<void (QSpinBox::*)(int)>(&QSpinBox::valueChanged),
             [=](int value) { m_settings->settingChanged(Settings::CharacterDelay, value); });
@@ -573,6 +575,16 @@ void MainWindow::fillProtocolChooser(const Settings::Protocol setting)
             [=]() { m_settings->settingChanged(Settings::ProtocolOption, m_combo_protocol->currentData()); });
 }
 
+/**
+ * Fills the ComboBox from which the user can select then CRC algorithm appending CRC at the end of telegram
+ * @brief MainWindow::fillCrcChooser
+ */
+void MainWindow::fillCrcChooser(void)
+{
+    m_combo_crc->addItem(tr("Select..."), QVariant(0));
+    m_combo_crc->addItem(tr("ModBus CRC16"), QVariant(1));
+}
+
 void MainWindow::showAboutMsg()
 {
     QMessageBox::about(this, tr("About CuteCom"),
@@ -663,11 +675,39 @@ void MainWindow::saveCommandHistory()
     m_settings->settingChanged(Settings::CommandHistory, history);
 }
 
+static void AppendModbusCRC(QByteArray &bytes)
+{
+    uint16_t crc = 0xffff;
+    int len = bytes.length();
+    bytes.resize(len + 2); // make space for additional CRC bytes
+
+    for (int pos = 0; pos < len; pos++) {
+        crc ^= (uint16_t)bytes[pos]; // XOR byte into least sig. byte of crc
+
+        for (int i = 8; i != 0; i--) { // Loop over each bit
+            if ((crc & 0x0001) != 0) { // If the LSB is set
+                crc >>= 1;             // Shift right and XOR 0xA001
+                crc ^= 0xA001;
+            } else         // Else LSB is not set
+                crc >>= 1; // Just shift right
+        }
+    }
+
+    bytes[len + 0] = crc & 0xFF;
+    bytes[len + 1] = (crc >> 8) & 0xFF;
+}
+
 bool MainWindow::sendString(QString *s)
 {
     Settings::LineTerminator lineMode = m_combo_lineterm->currentData().value<Settings::LineTerminator>();
     // ToDo
     unsigned int charDelay = static_cast<unsigned int>(m_spinner_chardelay->value());
+    int crcmode = m_combo_crc->currentData().value<int>();
+    // converts QString into QByteArray, this supports converting control characters being shown in input field as
+    // QChars
+    // of Control Pictures from Unicode block.
+    // We prepare the telegram into this array and then send it
+    QByteArray bytes;
 
     /* allow plugins to process the output data */
     m_plugin_manager->processCmd(s);
@@ -726,18 +766,26 @@ bool MainWindow::sendString(QString *s)
             else
                 byte = nextByte.toUInt(nullptr, 16);
 
-            sendByte(static_cast<char>(byte & 0xff), charDelay);
+            bytes.push_back(static_cast<char>(byte & 0xff));
+            // sendByte(static_cast<char>(byte & 0xff), charDelay);
         }
-        return true;
+        // return true;
+    } else {
+        // the line has to be handled as UTF-8 string
+        bytes.reserve(s->size());
+        for (auto &c : *s) {
+            bytes.append(static_cast<char>(c.unicode()));
+        }
     }
 
-    // converts QString into QByteArray, this supports converting control characters being shown in input field as
-    // QChars
-    // of Control Pictures from Unicode block.
-    QByteArray bytes;
-    bytes.reserve(s->size());
-    for (auto &c : *s) {
-        bytes.append(static_cast<char>(c.unicode()));
+    // extends byte array and fills in the CRC of the telegram
+    switch (crcmode) {
+    case 0:
+    default:
+        break;
+    case 1: // Modbus CRC
+        AppendModbusCRC(bytes);
+        break;
     }
 
     for (int i = 0; i < bytes.length(); i++) {

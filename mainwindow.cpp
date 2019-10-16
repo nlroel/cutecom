@@ -682,7 +682,8 @@ static void AppendModbusCRC(QByteArray &bytes)
     bytes.resize(len + 2); // make space for additional CRC bytes
 
     for (int pos = 0; pos < len; pos++) {
-        crc ^= (uint16_t)bytes[pos]; // XOR byte into least sig. byte of crc
+    	uint8_t b = bytes[pos];
+        crc ^= (uint16_t)b; // XOR byte into least sig. byte of crc
 
         for (int i = 8; i != 0; i--) { // Loop over each bit
             if ((crc & 0x0001) != 0) { // If the LSB is set

@@ -1,8 +1,0 @@
-{
-    "files.associations": {
-        "qfiledialog": "cpp",
-        "qobject": "cpp",
-        "qpropertyanimation": "cpp",
-        "qserialport": "cpp"
-    }
-}

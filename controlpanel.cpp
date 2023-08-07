@@ -59,6 +59,7 @@ ControlPanel::ControlPanel(QWidget *parent, Settings *settings)
     m_check_lineBreak->setChecked(session.showCtrlCharacters);
     m_check_timestamp->setChecked(session.showTimestamp);
     m_check_reconnect->setChecked(session.autoReconnect);
+    m_check_pty_support->setChecked(session.ptySupport);
 
     connect(m_check_lineBreak, &QCheckBox::toggled,
             [=](bool checked) { emit settingChanged(Settings::ShowCtrlCharacters, checked); });
@@ -66,6 +67,8 @@ ControlPanel::ControlPanel(QWidget *parent, Settings *settings)
             [=](bool checked) { emit settingChanged(Settings::ShowTimestamp, checked); });
     connect(m_check_reconnect, &QCheckBox::toggled,
             [=](bool checked) { emit settingChanged(Settings::AutoReconnect, checked); });
+    connect(m_check_pty_support, &QCheckBox::toggled,
+            [=](bool checked) { emit settingChanged(Settings::PTYSupport, checked); });
     connect(this, &ControlPanel::settingChanged, settings, &Settings::settingChanged);
 
     applySessionSettings(session);

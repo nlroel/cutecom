@@ -119,6 +119,9 @@ void Settings::settingChanged(Settings::Options option, QVariant setting)
         session.autoReconnect = setting.toBool();
         emit autoConnectChanged(session.autoReconnect);
         break;
+    case PTYSupport:
+        session.ptySupport = setting.toUInt();
+        break;
     case CurrentSession:
         m_current_session = setting.toString();
         emit sessionChanged(getCurrentSession());
@@ -203,6 +206,7 @@ void Settings::readSessionSettings(QSettings &settings)
         session.udpRemotePort = settings.value("UdpRemotePort", 7756).toUInt();
         session.tcpLocalPort = settings.value("TcpLocalPort", 7755).toUInt();
         session.autoReconnect = settings.value("autoReconnect", false).toBool();
+        session.ptySupport = settings.value("ptySupport", false).toBool();
 
         m_sessions.insert(name, session);
     }
@@ -336,6 +340,7 @@ void Settings::saveSessionSettings()
             settings.setValue("UdpRemotePort", session.udpRemotePort);
             settings.setValue("TcpLocalPort", session.tcpLocalPort);
             settings.setValue("autoReconnect", session.autoReconnect);
+            settings.setValue("ptySupport", session.ptySupport);
         }
         settings.endArray();
     }

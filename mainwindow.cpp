@@ -371,6 +371,10 @@ void MainWindow::openDevice()
         m_deviceState = DEVICE_OPEN;
         // printDeviceInfo(); // debugging
 
+    // Skip to set port properties in case if PTY device or Virtual Port is used and PTY support is enabled.
+    // This allows to avoid errors for setParity and emitting signals for DTR and RTS.
+    // Other settings also do nor make sense for PTY devices/
+    if (m_settings->getCurrentSession().ptySupport == false) {
         m_device->setBaudRate(static_cast<qint32>(session.baudRate));
         m_device->setDataBits(session.dataBits);
         m_device->setParity(session.parity);
@@ -387,6 +391,7 @@ void MainWindow::openDevice()
             emit controlPanel->m_dtr_line->stateChanged(controlPanel->m_dtr_line->checkState());
             emit controlPanel->m_rts_line->stateChanged(controlPanel->m_rts_line->checkState());
         }
+    }
 
         m_device->flush();
 

@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>660</width>
+    <width>694</width>
     <height>179</height>
    </rect>
   </property>
@@ -33,7 +33,7 @@
     <rect>
      <x>2</x>
      <y>7</y>
-     <width>655</width>
+     <width>691</width>
      <height>158</height>
     </rect>
    </property>
@@ -259,7 +259,7 @@
     <rect>
      <x>2</x>
      <y>140</y>
-     <width>561</width>
+     <width>591</width>
      <height>36</height>
     </rect>
    </property>
@@ -311,6 +311,16 @@
      <widget class="QCheckBox" name="m_check_reconnect">
       <property name="text">
        <string>Auto Reconnect</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QCheckBox" name="m_check_pty_support">
+      <property name="toolTip">
+       <string>Ignores port settings to avoid issues with PTY devices</string>
+      </property>
+      <property name="text">
+       <string>PTY support</string>
       </property>
      </widget>
     </item>

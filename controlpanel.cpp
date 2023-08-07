@@ -321,7 +321,7 @@ void ControlPanel::fillDeviceCombo(const QString &deviceName)
         m_combo_device->setCurrentIndex(numberDevices);
     } else {
         // use the first available port as default
-        m_combo_Baud->setCurrentIndex(0);
+        m_combo_device->setCurrentIndex(0);
     }
 }
 

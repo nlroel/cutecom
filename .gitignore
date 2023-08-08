@@ -49,3 +49,6 @@ cutecom_autogen/*
 .flatpak-builder
 distribution/Flatpak/build
 distribution/Flatpak/cutecomRepo
+
+# VSCode
+.vscode/*

@@ -300,6 +300,7 @@ void ControlPanel::applySessionSettings(Settings::Session session)
 // later this list will be recreated by DeviceCombo::refill() call each time when click on it
 void ControlPanel::fillDeviceCombo(const QString &deviceName)
 {
+    m_combo_device->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     m_combo_device->clear();
 
     connect(m_combo_device, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), [=](int index) {

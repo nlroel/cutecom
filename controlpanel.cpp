@@ -213,7 +213,7 @@ void ControlPanel::customDeviceSet()
 {
     m_combo_device->setEditable(false);
     m_combo_device->setItemText(m_combo_device->currentIndex(), m_device_edit->text());
-    settingChanged(Settings::BaudRate, m_device_edit->text().toInt());
+    settingChanged(Settings::Device, m_device_edit->text());
 }
 
 void ControlPanel::applySessionSettings(Settings::Session session)

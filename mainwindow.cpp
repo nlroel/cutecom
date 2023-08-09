@@ -373,7 +373,7 @@ void MainWindow::openDevice()
 
         // Skip to set port properties in case if PTY device or Virtual Port is used and PTY support is enabled.
         // This allows to avoid errors for setParity and emitting signals for DTR and RTS.
-        // Other settings also do nor make sense for PTY devices/
+        // Other settings also do not make sense for PTY devices.
         if (m_settings->getCurrentSession().ptySupport == false) {
             m_device->setBaudRate(static_cast<qint32>(session.baudRate));
             m_device->setDataBits(session.dataBits);

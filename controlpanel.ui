@@ -285,7 +285,17 @@
      </widget>
     </item>
     <item>
-     <widget class="DeviceCombo" name="m_combo_device" native="true"/>
+     <widget class="DeviceCombo" name="m_combo_device" native="true">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="toolTip">
+       <string>Provides QTEngine auto-generated list of devices and one previosly used, even if it's offline.</string>
+      </property>
+     </widget>
     </item>
     <item>
      <widget class="QCheckBox" name="m_rts_line">
@@ -309,6 +319,9 @@
     </item>
     <item>
      <widget class="QCheckBox" name="m_check_reconnect">
+      <property name="toolTip">
+       <string>Attempt to reopen missing device each 1 second</string>
+      </property>
       <property name="text">
        <string>Auto Reconnect</string>
       </property>

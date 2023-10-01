@@ -438,7 +438,7 @@ void CustomQPushButton::focusInEvent(QFocusEvent *event)
     }
 }
 
-void CustomQPushButton::enterEvent(QEvent *event)
+void CustomQPushButton::enterEvent(QEnterEvent *event)
 {
     QPushButton::enterEvent(event);
     emit focusIn(m_assignedChar);

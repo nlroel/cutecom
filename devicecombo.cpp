@@ -41,7 +41,7 @@ void DeviceCombo::refill()
 #else
         addItem(info.systemLocation());
 #endif
-        if (info.isValid()) {
+        if (!info.isNull()) {
             QString deviceInfo = QString("%1 %2\n%3:%4 "
 #if QT_VERSION < QT_VERSION_CHECK(5, 3, 0)
                                          )

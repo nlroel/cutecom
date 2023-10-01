@@ -80,7 +80,7 @@ void StatusBar::sessionChanged(const Settings::Session &session)
 void StatusBar::setDeviceInfo(const QSerialPort *port)
 {
     QSerialPortInfo info = QSerialPortInfo(*port);
-    if (info.isValid()) {
+    if (!info.isNull()) {
         QString deviceInfo = QString("%1 %2 @%3").arg(info.manufacturer()).arg(info.description()).arg(info.portName());
         m_lb_deviceName->setText(deviceInfo);
     }
@@ -90,7 +90,7 @@ void StatusBar::setToolTip(const QSerialPort *port)
 {
 
     QSerialPortInfo info = QSerialPortInfo(*port);
-    if (info.isValid()) {
+    if (!info.isNull()) {
         QString deviceInfo = QString("%1 %2\n%3:%4 "
 #if QT_VERSION < QT_VERSION_CHECK(5, 3, 0)
                                      )

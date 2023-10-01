@@ -325,7 +325,7 @@ void CtrlCharactersPopup::show()
         const int currentTextCursPos = m_lineEdit.cursorPosition();
         QString tempStr = m_lineEdit.displayText().mid(beginningTextCursPos, currentTextCursPos - beginningTextCursPos);
 
-        xPos = lineEditPos.x() + fm.width(tempStr) - (popupRect.width() / 2);
+        xPos = lineEditPos.x() + fm.horizontalAdvance(tempStr) - (popupRect.width() / 2);
         if (xPos < lineEditPos.x() + 1) {
             // align to the left edge of text field
             xPos = lineEditPos.x() + 1;
@@ -408,7 +408,7 @@ void CtrlCharactersPopup::createControlButtons()
         m_gridLayout->addWidget(btn, i / BUTTONS_IN_ROW, i % BUTTONS_IN_ROW, 1, 1);
     }
 
-    connect(signalMapper, static_cast<void (QSignalMapper::*)(int)>(&QSignalMapper::mapped), this,
+    connect(signalMapper, &QSignalMapper::mappedInt, this,
             &CtrlCharactersPopup::buttonClickedSlot);
 }
 

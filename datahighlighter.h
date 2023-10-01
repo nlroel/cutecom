@@ -23,6 +23,7 @@
 #define DATAHIGHLIGHTER_H
 
 #include <QSyntaxHighlighter>
+#include <QRegularExpression>
 
 class DataHighlighter : public QSyntaxHighlighter
 {
@@ -39,13 +40,13 @@ protected:
     void highlightBlock(const QString &text) Q_DECL_OVERRIDE;
 
 private:
-    QRegExp *m_pattern_time;
+    QRegularExpression *m_pattern_time;
     QTextCharFormat m_format_time;
-    QRegExp *m_pattern_bytes;
+    QRegularExpression *m_pattern_bytes;
     QTextCharFormat m_format_bytes;
-    QRegExp *m_pattern_ctrl;
+    QRegularExpression *m_pattern_ctrl;
     QTextCharFormat m_format_ctrl;
-    QRegExp *m_pattern_hex;
+    QRegularExpression *m_pattern_hex;
     QTextCharFormat m_format_hex;
     QTextCharFormat m_format_search;
 

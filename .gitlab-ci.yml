@@ -3,13 +3,13 @@ job01:
     - nsr ./run-clang-format.py -r .
     - cmake .
     - make
-  image: cutecom/opensuse-qt5-devel
+  image: un1queu5er/cutecom-opensuse
 
 job02:
   script: 
     - cmake .
     - make
-  image: cutecom/jessie-qt5-devel
+  image: un1queu5er/cutecom-debian
 
 .helpers: &helpers |
     function nsr () {

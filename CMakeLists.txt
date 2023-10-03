@@ -27,7 +27,6 @@ find_package(Qt6Core REQUIRED)
 find_package(Qt6Gui REQUIRED)
 find_package(Qt6SerialPort REQUIRED)
 find_package(Qt6Network REQUIRED)
-find_package(Qt6 REQUIRED COMPONENTS Core5Compat)
 
 qt6_wrap_ui(uiHeaders controlpanel.ui  mainwindow.ui statusbar.ui sessionmanager.ui searchpanel.ui
     macroplugin.ui macrosettings.ui netproxyplugin.ui netproxysettings.ui counterplugin.ui)
@@ -52,7 +51,7 @@ endif(APPLE)
 add_executable(cutecom ${exeType} ${cutecomSrcs} ${uiHeaders} resources.qrc)
 
 
-target_link_libraries(cutecom Qt6::Core Qt6::Core5Compat Qt6::Gui Qt6::Widgets Qt6::SerialPort Qt6::Network)
+target_link_libraries(cutecom Qt6::Core Qt6::Gui Qt6::Widgets Qt6::SerialPort Qt6::Network)
 
 if (APPLE)
    set_target_properties(cutecom PROPERTIES OUTPUT_NAME CuteCom)

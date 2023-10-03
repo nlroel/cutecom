@@ -6,7 +6,6 @@
 #include <QMessageBox>
 #include <QNetworkInterface>
 #include <QPushButton>
-#include <QTextCodec>
 
 #define TRACE                                                                                                          \
     if (!debug) {                                                                                                      \

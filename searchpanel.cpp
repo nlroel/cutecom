@@ -31,7 +31,8 @@ SearchPanel::SearchPanel(QWidget *parent)
         emit closing();
         showPanel(false);
     });
-    connect(btn_next, &QToolButton::clicked, [=]() { emit findNext(le_searchText->text(),  QTextDocument::FindFlag(0)); });
+    connect(btn_next, &QToolButton::clicked,
+            [=]() { emit findNext(le_searchText->text(), QTextDocument::FindFlag(0)); });
     connect(btn_prev, &QToolButton::clicked,
             [=]() { emit findNext(le_searchText->text(), QTextDocument::FindBackward); });
     installEventFilter(this);

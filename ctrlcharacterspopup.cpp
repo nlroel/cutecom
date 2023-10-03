@@ -408,8 +408,7 @@ void CtrlCharactersPopup::createControlButtons()
         m_gridLayout->addWidget(btn, i / BUTTONS_IN_ROW, i % BUTTONS_IN_ROW, 1, 1);
     }
 
-    connect(signalMapper, &QSignalMapper::mappedInt, this,
-            &CtrlCharactersPopup::buttonClickedSlot);
+    connect(signalMapper, &QSignalMapper::mappedInt, this, &CtrlCharactersPopup::buttonClickedSlot);
 }
 
 void CtrlCharactersPopup::setHexInsertionMode(bool isHexMode) { m_hexMode = isHexMode; }

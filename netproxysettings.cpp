@@ -1,11 +1,11 @@
 #include "netproxysettings.h"
 #include "ui_netproxysettings.h"
 #include <QAbstractSocket>
-#include <QUdpSocket>
 #include <QCloseEvent>
 #include <QMessageBox>
 #include <QNetworkInterface>
 #include <QPushButton>
+#include <QUdpSocket>
 
 #define TRACE                                                                                                          \
     if (!debug) {                                                                                                      \

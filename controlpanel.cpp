@@ -30,7 +30,7 @@
 #include <QtWidgets/QComboBox>
 
 #include "qdebug.h"
-//#include <functional>
+// #include <functional>
 
 ControlPanel::ControlPanel(QWidget *parent, Settings *settings)
     : QFrame(parent)

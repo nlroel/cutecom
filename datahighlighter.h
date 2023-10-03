@@ -22,8 +22,8 @@
 #ifndef DATAHIGHLIGHTER_H
 #define DATAHIGHLIGHTER_H
 
-#include <QSyntaxHighlighter>
 #include <QRegularExpression>
+#include <QSyntaxHighlighter>
 
 class DataHighlighter : public QSyntaxHighlighter
 {

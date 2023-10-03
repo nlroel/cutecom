@@ -1,6 +1,7 @@
 #include "netproxysettings.h"
 #include "ui_netproxysettings.h"
 #include <QAbstractSocket>
+#include <QUdpSocket>
 #include <QCloseEvent>
 #include <QMessageBox>
 #include <QNetworkInterface>
@@ -44,7 +45,7 @@ NetProxySettings::NetProxySettings(Settings *settings, QWidget *parent)
     });
     connect(ui->m_bt_udp_help, &QPushButton::clicked, this, &NetProxySettings::helpMsgUdp);
     connect(ui->m_bt_tcp_help, &QPushButton::clicked, this, &NetProxySettings::helpMsgTcp);
-    connect(m_udp, static_cast<void (QUdpSocket::*)(QAbstractSocket::SocketError)>(&QAbstractSocket::error), this,
+    connect(m_udp, reinterpret_cast<void (QUdpSocket::*)(QAbstractSocket::SocketError)>(&QAbstractSocket::error), this,
             &NetProxySettings::errorUdpSocket);
 
     /* Initialise TCP socket */

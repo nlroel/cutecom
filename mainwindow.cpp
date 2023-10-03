@@ -194,7 +194,8 @@ MainWindow::MainWindow(QWidget *parent, const QString &session)
     connect(controlPanel, &ControlPanel::openDeviceClicked, this, &MainWindow::openDevice);
     connect(controlPanel, &ControlPanel::closeDeviceClicked, this, &MainWindow::closeDevice);
     connect(m_device,
-            static_cast<void (QSerialPort::*)(QSerialPort::SerialPortError serialPortError)>(&QSerialPort::error), this,
+            reinterpret_cast<void (QSerialPort::*)(QSerialPort::SerialPortError serialPortError) const>(&QSerialPort::error),
+            this,
             &MainWindow::handleError);
     connect(m_device, &QSerialPort::readyRead, this, &MainWindow::processData);
 

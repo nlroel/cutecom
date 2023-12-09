@@ -3,13 +3,13 @@ job01:
     - nsr ./run-clang-format.py -r .
     - cmake -D CMAKE_C_COMPILER=gcc-10 -D CMAKE_CXX_COMPILER=g++-10 . 
     - make
-  image: un1queu5er/cutecom-opensuse
+  image: cutecom/cutecom-devel-opensuse
 
 job02:
   script: 
     - cmake .
     - make
-  image: un1queu5er/cutecom-debian
+  image: cutecom/cutecom-devel-debian
 
 .helpers: &helpers |
     function nsr () {

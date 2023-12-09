@@ -1,8 +1,8 @@
 {
 	"app-id": "com.gitlab.cutecom.cutecom",
-	"runtime": "org.kde.Sdk",
-	"runtime-version": "6.5",
-	"sdk": "org.kde.Platform",
+	"runtime": "org.kde.Platform",
+	"runtime-version": "6.6",
+	"sdk": "org.kde.Sdk",
 	"command": "cutecom",
 	"rename-icon": "cutecom",
 	"rename-desktop-file": "cutecom.desktop",

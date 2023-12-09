@@ -1,7 +1,7 @@
 job01:
   script:
     - nsr ./run-clang-format.py -r .
-    - cmake -D CMAKE_C_COMPILER=gcc-10 -D CMAKE_CXX_COMPILER=g++-10 . 
+    - cmake . 
     - make
   image: cutecom/cutecom-devel-opensuse
 

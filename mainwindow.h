@@ -25,11 +25,11 @@
 
 #include "controlpanel.h"
 #include "ctrlcharacterspopup.h"
+#include "pluginmanager.h"
 #include "sessionmanager.h"
 #include "settings.h"
 #include "statusbar.h"
 #include "ui_mainwindow.h"
-#include "pluginmanager.h"
 
 #include <QFont>
 #include <QMainWindow>
@@ -41,10 +41,10 @@ class MainWindow : public QMainWindow, public Ui::MainWindow
 {
     Q_OBJECT
 
-    enum DeviceState { DEVICE_CLOSED, DEVICE_OPENING, DEVICE_OPEN, DEVICE_CLOSING };
+    enum DeviceState { DEVICE_CLOSED, DEVICE_OPENING, DEVICE_OPEN, DEVICE_CLOSING, DEVICE_RECONNECT };
 
 public:
-    explicit MainWindow(QWidget *parent = 0, const QString &session = "");
+    explicit MainWindow(QWidget *parent = nullptr, const QString &session = "");
     ~MainWindow();
 
 protected:
@@ -59,19 +59,20 @@ private:
     void showAboutMsg();
     void setHexOutputFormat(bool checked);
     void saveCommandHistory();
+    void disableInput();
 
 private slots:
     /**
      * @brief Action to handle QAction::triggered signal. It removes selected items from inputs history list.
      */
-    void removeSelectedInputItems(bool remove);
+    void removeSelectedInputItems();
 
 protected:
     void prevCmd();
     void nextCmd();
     void execCmd();
     void commandFromHistoryClicked(QListWidgetItem *item);
-    bool sendString(const QString &s);
+    bool sendString(QString *s);
     bool sendByte(const char c, unsigned long delay);
     void sendKey();
     void sendFile();
@@ -130,6 +131,8 @@ private:
      * @brief m_cmdBufIndex
      */
     int m_cmdBufIndex;
+
+    QTimer m_reconnectTimer;
 };
 
 #endif // MAINWINDOW_H

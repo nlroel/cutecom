@@ -1,8 +1,4 @@
-[![Build status](https://api.travis-ci.org/cyc1ingsir/cutecom.svg?branch=master)](https://travis-ci.org/cyc1ingsir/cutecom)
-
-*Important* CuteCom development is moving over to GitLab. Starting from the next release CuteCom will be available at
-[GitLab](https://gitlab.com/cutecom/cutecom/)
-Please refer to [#58](https://github.com/neundorf/CuteCom/issues/58) for the details.
+[![pipeline status](https://gitlab.com/cutecom/cutecom/badges/master/pipeline.svg)](https://gitlab.com/cutecom/cutecom/commits/master)
 
 ## Welcome to _CuteCom_
 
@@ -51,11 +47,13 @@ On Linux you will hopefully find ready made packages using the package manager o
 To build your own copy, you need to run `cmake .` followd by make.
 You'll then find a cutecom binary in the same folder.
 `make package` should provide you with a generic RPM package (which lacks the documentation and the like).
-`make dist` creates a tar ball (so does `make package_source`)
+`make dist` creates a tar ball (so does `make package_source`).  
+The latter are especially usefule for crafting [a new release](./Releasing.md).  
+CuteCom is using [GitLabCI](./CI.md).
 
 #### Requirements for Building:
 
-*   CuteCom 0.30.0 +: Qt >= 5.2, CMake >= 2.8.11
+*   CuteCom 0.30.0 +: Qt >= 5.3, CMake >= 2.8.12
 *   on linux look for the qt5 development packages including QSerialport
 *   Since C++C11 features are used a gcc supporting these is needed too
 
@@ -93,7 +91,7 @@ Autoscolling will stop, once a certain section of the data is scrolled to.
 PageUp and PageDown are working for moving through the output view.
 
 ![Pressing Ctrl will open a widget allowing you to add control characters into the input field](ctr_characters.png)    
-Pressing Ctrl will open a widget allowing you to add control characters into the input field.
+Pressing (and holding for about 1 sec) the \[Ctrl\]-key will open a widget allowing you to add control characters into the input field.
 
 ## Previous versions:
 

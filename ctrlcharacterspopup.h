@@ -42,7 +42,7 @@ namespace popup_widget
  * select given button by clicking on it or by pressing right shortcut (Ctrl + key) - not all buttons have  * assigned
  * shortcuts (these will have object: QKeySequence{Qt::NoButton}). After user clicked or used shortcut, then control
  * character in printable version (UTF-8 with offset 0x2400) is pasted into QLineEdit at current cursor position.
-*/
+ */
 class CtrlCharactersPopup : public QWidget
 {
     Q_OBJECT
@@ -53,7 +53,6 @@ public:
      * versions of control characters will be pasted to.
      */
     explicit CtrlCharactersPopup(QLineEdit &parent);
-    virtual ~CtrlCharactersPopup() { ; }
 
     /**
      *  @brief Calling this method starts one shot timer with interval specified in input parameter then
@@ -149,7 +148,6 @@ public:
      * @param parent parent widget.
      */
     explicit CustomQPushButton(QChar c, QWidget *parent = nullptr);
-    virtual ~CustomQPushButton() { ; }
 
 signals:
     /// @brief Emitted when user hovers button of if it has been activated by arrow keys.

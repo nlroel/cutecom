@@ -43,7 +43,7 @@ void Settings::settingChanged(Settings::Options option, QVariant setting)
 
     switch (option) {
     case BaudRate:
-        session.baudRate = setting.toInt();
+        session.baudRate = setting.toUInt();
         break;
     case StopBits:
         session.stopBits = static_cast<QSerialPort::StopBits>(setting.toInt());
@@ -115,10 +115,15 @@ void Settings::settingChanged(Settings::Options option, QVariant setting)
     case TcpLocalPort:
         session.tcpLocalPort = setting.toUInt();
         break;
+    case AutoReconnect:
+        session.autoReconnect = setting.toBool();
+        emit autoConnectChanged(session.autoReconnect);
+        break;
     case CurrentSession:
         m_current_session = setting.toString();
         emit sessionChanged(getCurrentSession());
         sessionSettings = false;
+        break;
     default:
         break;
     }
@@ -171,7 +176,7 @@ void Settings::readSessionSettings(QSettings &settings)
          * handled the time this value is appied to the combo boxes within
          * the control panel. It's a workaround though.
          */
-        session.baudRate = settings.value("BaudRate", 115200).toInt();
+        session.baudRate = settings.value("BaudRate", 115200).toUInt();
         session.dataBits = (readUIntSetting(settings, QStringLiteral("DataBits"), &value))
                                ? static_cast<QSerialPort::DataBits>(value)
                                : QSerialPort::Data8;
@@ -197,6 +202,7 @@ void Settings::readSessionSettings(QSettings &settings)
         session.udpRemoteHost = settings.value("UdpRemoteHost", "").toString();
         session.udpRemotePort = settings.value("UdpRemotePort", 7756).toUInt();
         session.tcpLocalPort = settings.value("TcpLocalPort", 7755).toUInt();
+        session.autoReconnect = settings.value("autoReconnect", false).toBool();
 
         m_sessions.insert(name, session);
     }
@@ -211,7 +217,7 @@ bool Settings::readUIntSetting(QSettings &settings, QString const &name, quint32
         *i = 0;
         return false;
     } else {
-        *i = r;
+        *i = static_cast<quint32>(r);
     }
     return true;
 }
@@ -329,6 +335,7 @@ void Settings::saveSessionSettings()
             settings.setValue("UdpRemoteHost", session.udpRemoteHost);
             settings.setValue("UdpRemotePort", session.udpRemotePort);
             settings.setValue("TcpLocalPort", session.tcpLocalPort);
+            settings.setValue("autoReconnect", session.autoReconnect);
         }
         settings.endArray();
     }

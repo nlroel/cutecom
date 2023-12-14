@@ -53,6 +53,7 @@ public:
         UdpRemoteHost,
         UdpRemotePort,
         TcpLocalPort,
+        AutoReconnect,
         CurrentSession
     };
 
@@ -72,6 +73,7 @@ public:
         QString udpRemoteHost;
         quint16 udpRemotePort;
         quint16 tcpLocalPort;
+        bool autoReconnect;
     };
 
     enum LineTerminator { LF = 0, CR, CRLF, NONE, HEX };
@@ -80,7 +82,7 @@ public:
     enum Protocol { PLAIN, SCRIPT, XMODEM, YMODEM, ZMODEM, ONEKXMODEM, PROTOCOL_MAX };
     Q_ENUMS(Protocol)
 
-    explicit Settings(QObject *parent = 0);
+    explicit Settings(QObject *parent = nullptr);
     void readSettings(const QString &session);
 
     const Settings::Session getCurrentSession();
@@ -111,6 +113,7 @@ public:
 
 signals:
     void sessionChanged(const Settings::Session &);
+    void autoConnectChanged(const bool autoConnect);
 
 private:
     void readSessionSettings(QSettings &settings);

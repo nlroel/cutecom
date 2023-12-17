@@ -43,7 +43,6 @@ struct Frame {
         : m_FrameSize(size)
         , m_radius(radius)
     {
-
     }
 
     ~Frame()
@@ -423,7 +422,6 @@ CustomQPushButton::CustomQPushButton(QChar c, QWidget *parent)
     : QPushButton(c, parent)
     , m_assignedChar(c.unicode() & 0xFF)
 {
-
 }
 
 void CustomQPushButton::focusInEvent(QFocusEvent *event)

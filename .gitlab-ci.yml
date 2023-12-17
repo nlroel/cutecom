@@ -1,15 +1,15 @@
 job01:
   script:
     - nsr ./run-clang-format.py -r .
-    - cmake .
+    - cmake . 
     - make
-  image: cutecom/opensuse-qt5-devel
+  image: cutecom/cutecom-devel-opensuse
 
 job02:
   script: 
     - cmake .
     - make
-  image: cutecom/jessie-qt5-devel
+  image: cutecom/cutecom-devel-debian
 
 .helpers: &helpers |
     function nsr () {

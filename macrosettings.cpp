@@ -226,10 +226,10 @@ void MacroSettings::saveFile()
         return;
     }
     QTextStream out(&file);
-    out << "# Terminal macro file v2" << endl;
+    out << "# Terminal macro file v2" << Qt::endl;
     for (size_t i = 0; i < NUM_OF_BUTTONS; i++) {
-        out << m_macros[i]->button->text() << endl;
-        out << m_macros[i]->cmd->text() << endl;
+        out << m_macros[i]->button->text() << Qt::endl;
+        out << m_macros[i]->cmd->text() << Qt::endl;
     }
     out.flush();
     file.close();

@@ -5,7 +5,7 @@
 #include <QMessageBox>
 #include <QNetworkInterface>
 #include <QPushButton>
-#include <QTextCodec>
+#include <QUdpSocket>
 
 #define TRACE                                                                                                          \
     if (!debug) {                                                                                                      \
@@ -26,8 +26,8 @@ NetProxySettings::NetProxySettings(Settings *settings, QWidget *parent)
     /* Set validators for the IP inputs */
     QString ipRange = "(?:[0-1]?[0-9]?[0-9]|2[0-4][0-9]|25[0-5])";
     // You may want to use QRegularExpression for new code with Qt 5 (not mandatory).
-    QRegExp ipRegex("^" + ipRange + "\\." + ipRange + "\\." + ipRange + "\\." + ipRange + "$");
-    QRegExpValidator *ipValidator = new QRegExpValidator(ipRegex, this);
+    QRegularExpression ipRegex("^" + ipRange + "\\." + ipRange + "\\." + ipRange + "\\." + ipRange + "$");
+    QRegularExpressionValidator *ipValidator = new QRegularExpressionValidator(ipRegex, this);
     ui->m_le_udp_remote_host->setValidator(ipValidator);
 
     getLocalIp();
@@ -44,7 +44,7 @@ NetProxySettings::NetProxySettings(Settings *settings, QWidget *parent)
     });
     connect(ui->m_bt_udp_help, &QPushButton::clicked, this, &NetProxySettings::helpMsgUdp);
     connect(ui->m_bt_tcp_help, &QPushButton::clicked, this, &NetProxySettings::helpMsgTcp);
-    connect(m_udp, static_cast<void (QUdpSocket::*)(QAbstractSocket::SocketError)>(&QAbstractSocket::error), this,
+    connect(m_udp, reinterpret_cast<void (QUdpSocket::*)(QAbstractSocket::SocketError)>(&QAbstractSocket::error), this,
             &NetProxySettings::errorUdpSocket);
 
     /* Initialise TCP socket */

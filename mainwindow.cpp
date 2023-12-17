@@ -194,8 +194,9 @@ MainWindow::MainWindow(QWidget *parent, const QString &session)
     connect(controlPanel, &ControlPanel::openDeviceClicked, this, &MainWindow::openDevice);
     connect(controlPanel, &ControlPanel::closeDeviceClicked, this, &MainWindow::closeDevice);
     connect(m_device,
-            static_cast<void (QSerialPort::*)(QSerialPort::SerialPortError serialPortError)>(&QSerialPort::error), this,
-            &MainWindow::handleError);
+            reinterpret_cast<void (QSerialPort::*)(QSerialPort::SerialPortError serialPortError) const>(
+                &QSerialPort::error),
+            this, &MainWindow::handleError);
     connect(m_device, &QSerialPort::readyRead, this, &MainWindow::processData);
 
     m_input_edit->installEventFilter(this);
@@ -675,7 +676,7 @@ bool MainWindow::sendString(QString *s)
     if (lineMode == Settings::HEX) // hex
     {
         QString hex = *s;
-        hex.remove(QRegExp("\\s+(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)")); // spaces except that in quotes
+        hex.remove(QRegularExpression("\\s+(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)")); // spaces except that in quotes
         if ((hex.startsWith("0x")) || (hex.startsWith("0X"))) {
             hex = hex.mid(2);
         }
@@ -992,10 +993,11 @@ void MainWindow::readFromStdErr()
         return;
     }
     QString s(ba);
-    QRegExp regex(".+\\d+/ *(\\d+)k.*");
-    int pos = regex.indexIn(s);
+    QRegularExpression regex(".+\\d+/ *(\\d+)k.*");
+    QRegularExpressionMatch match = regex.match(s);
+    int pos = match.capturedStart();
     if (pos > -1) {
-        QString captured = regex.cap(1);
+        QString captured = match.captured(1);
         //      cerr<<"captured kb: -"<<captured.latin1()<<"-"<<std::endl;
         int kb = captured.toInt();
         if ((kb % m_progressStepSize) == 0) {

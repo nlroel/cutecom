@@ -585,7 +585,7 @@ void DataDisplayPrivate::setDisplayTime(bool displayTime)
 {
     if (displayTime) {
         QFontMetrics *metric = new QFontMetrics(m_format_time->font());
-        m_time_width = 3 + metric->width(QStringLiteral("00:00:00:000"));
+        m_time_width = 3 + metric->horizontalAdvance(QStringLiteral("00:00:00:000"));
     } else {
         m_time_width = 0;
     }

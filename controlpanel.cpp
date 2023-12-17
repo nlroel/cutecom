@@ -30,7 +30,7 @@
 #include <QtWidgets/QComboBox>
 
 #include "qdebug.h"
-//#include <functional>
+// #include <functional>
 
 ControlPanel::ControlPanel(QWidget *parent, Settings *settings)
     : QFrame(parent)
@@ -276,7 +276,7 @@ void ControlPanel::fillDeviceCombo(const QString &deviceName)
 #else
         m_combo_device->addItem(info.systemLocation());
 #endif
-        if (info.isValid()) {
+        if (!info.isNull()) {
             QString deviceInfo = QString("%1 %2\n%3:%4 "
 #if QT_VERSION < QT_VERSION_CHECK(5, 3, 0)
                                          )

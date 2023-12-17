@@ -9,11 +9,11 @@ If there are any formating difference discovered, the pipeline will fail and no 
 To accomplish this, the 'nsr' helper is used which was posted at this [GitLab Issue](https://gitlab.com/gitlab-com/support-forum/issues/1311).
 The CI wrapper for 'clang-format' used was written by [Guillaume Papin](https://github.com/Sarcasm/run-clang-format).
 
-In the next step it is checked that CuteCom can be build with a recent Qt5 version (version 5.11 at the time of writing this).  
-The last step is verifying, that CuteCom can be build with Qt5 version 5.3 (on Debian Jessie) as this is the minimum requirement.
+In the next step it is checked that CuteCom can be build with a recent Qt6 version (version 6.6 at the time of writing this).  
+The last step is verifying, that CuteCom can be build with Qt6 version 6.4 (on Debian Bullseye) as this is the minimum requirement.
 
 The CI pipeline is using two Docker images hand crafted for this purpose. They can be found on the [Docker Hub](https://hub.docker.com/u/cutecom/).  
-These images are build from the Dockerfiles living [here (Debian)](https://gitlab.com/cutecom/jessie-qt5-build) and [here (openSuse)](https://gitlab.com/cutecom/opensuse-qt5-devel).  
+These images are build from the Dockerfiles living [here (Debian)](https://gitlab.com/cutecom/cutecom-devel-debian) and [here (openSuse)](https://gitlab.com/cutecom/cutecom-devel-opensuse).  
 Detailed instructions how the images are build and published are documented at the Dockerfile's repositories.
 
 After setting up Docker on the local machine, it is possible to build a CuteCom binary within the image.  
@@ -28,7 +28,7 @@ $docker rm <ContainerID>
 
 # handling images
 $docker images
-$docker rmi cutecom/opensuse-qt5-devel
+$docker rmi cutecom/cutecom-devel-opensuse
 $docker rmi <ImageID>
 
 # volume handling
@@ -37,12 +37,13 @@ $docker volume inspect cutecom
 
 # running interative bash inside the image
 # for details refer to the end of this code block
-$docker run --privileged -i --mount source=cutecom,target=/git -t cutecom/opensuse-qt5-devel  /bin/bash
+$docker run --privileged -i --mount source=cutecom,target=/git -t cutecom/cutecom-devel-opensuse  /bin/bash
 
-# we war now inside the container
+# we are now inside the container
 docker:/ # cd /git/
 docker:/git # git clone https://gitlab.com/cutecom/cutecom.git
 docker:/git # cd cutecom
+docker:/git # git checkout qt6
 docker:/git/cutecom # cmake . && build
 docker:/git/cutecom # exit
 

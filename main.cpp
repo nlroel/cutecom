@@ -21,8 +21,6 @@
  */
 
 #include "mainwindow.h"
-// version.h is generated via cmake
-// if you use qmake, please cp version.h.in to version.h
 #include "version.h"
 #include <QApplication>
 #include <QCommandLineParser>

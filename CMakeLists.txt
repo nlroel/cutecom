@@ -3,8 +3,8 @@ cmake_minimum_required(VERSION 3.5 FATAL_ERROR )
 project(CuteCom)
 
 set (CuteCom_MAJOR_VERSION 0)
-set (CuteCom_MINOR_VERSION 51)
-set (CuteCom_PATCH_VERSION 0)
+set (CuteCom_MINOR_VERSION 60)
+set (CuteCom_PATCH_VERSION 0-RC1)
 set (CuteCom_VERSION
      ${CuteCom_MAJOR_VERSION}.${CuteCom_MINOR_VERSION}.${CuteCom_PATCH_VERSION})
 

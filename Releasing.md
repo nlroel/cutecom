@@ -9,13 +9,13 @@
 
    ```bash
     set (CuteCom_MAJOR_VERSION 0)
-    set (CuteCom_MINOR_VERSION 51)
+    set (CuteCom_MINOR_VERSION 60)
     set (CuteCom_PATCH_VERSION 0)
    ```
 
 - git add above files
-- `git commit -m "rel <version-number>" # e.g. 0.51.0`
+- `git commit -m "rel <version-number>" # e.g. 0.60.0`
 - make dist (in build folder)
 - git push (origin master)
-- Create a new tag (v0.51.0) [at Gitlab](https://gitlab.com/cutecom/cutecom/tags).
-- upload tar file (cutecom-0.51.0.tgz) on tag page.
+- Create a new tag (v0.60.0) [at Gitlab](https://gitlab.com/cutecom/cutecom/tags).
+- upload tar file (cutecom-0.60.0.tgz) on tag page.

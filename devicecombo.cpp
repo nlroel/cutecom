@@ -64,12 +64,19 @@ void DeviceCombo::refill()
         numberDevices++;
     }
 
+    // add entry which later allows to modify device name
+    addItem(QStringLiteral("Custom"), -1);
+    setItemData(numberDevices, tr("Use this to manually "
+        "customize device name"), Qt::ToolTipRole);
+    numberDevices++;
+
     int index = findText(selection);
     if (index != -1) {
         // found something - work done!
         setCurrentIndex(index);
     } else {
         // maybe it's no longer connected
+        // or it's manually defined name
         // ToDo add this in a different colour
         // via a own model to indicate the
         // device's absence
@@ -80,6 +87,8 @@ void DeviceCombo::refill()
         // about devices beeing removed or attached
         // which is our problem in the first place
         addItem(selection);
+        setItemData(numberDevices, tr("Manually added or "
+            "currently missing device"), Qt::ToolTipRole);
         setCurrentIndex(numberDevices);
     }
 }

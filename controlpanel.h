@@ -85,6 +85,8 @@ private:
     void toggleDevice(bool open);
     void customBaudRate(int index);
     void customBaudRateSet();
+    void customDevice(int index);
+    void customDeviceSet();
     void chooseLogFile();
 
     /**
@@ -101,7 +103,9 @@ private:
     int m_y;
     bool m_menuVisible;
     QIntValidator *m_baudValidator;
+    QRegularExpressionValidator *m_deviceValidator;
     QLineEdit *m_baud_edit;
+    QLineEdit *m_device_edit;
     QIcon showIcon;
     QIcon hideIcon;
 };

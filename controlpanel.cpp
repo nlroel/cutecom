@@ -42,6 +42,10 @@ ControlPanel::ControlPanel(QWidget *parent, Settings *settings)
     hideIcon.addFile(QStringLiteral(":/images/hide.svg"));
 
     m_baudValidator = new QIntValidator(0, 9999999, this);
+
+    QRegularExpression reg("^/[a-zA-Z0-9_/-]+|^COM[0-9]+");
+    m_deviceValidator = new QRegularExpressionValidator(reg, this);
+
     m_combo_Baud->setInsertPolicy(QComboBox::NoInsert);
     const Settings::Session session = settings->getCurrentSession();
 
@@ -55,6 +59,7 @@ ControlPanel::ControlPanel(QWidget *parent, Settings *settings)
     m_check_lineBreak->setChecked(session.showCtrlCharacters);
     m_check_timestamp->setChecked(session.showTimestamp);
     m_check_reconnect->setChecked(session.autoReconnect);
+    m_check_pty_support->setChecked(session.ptySupport);
 
     connect(m_check_lineBreak, &QCheckBox::toggled,
             [=](bool checked) { emit settingChanged(Settings::ShowCtrlCharacters, checked); });
@@ -62,6 +67,8 @@ ControlPanel::ControlPanel(QWidget *parent, Settings *settings)
             [=](bool checked) { emit settingChanged(Settings::ShowTimestamp, checked); });
     connect(m_check_reconnect, &QCheckBox::toggled,
             [=](bool checked) { emit settingChanged(Settings::AutoReconnect, checked); });
+    connect(m_check_pty_support, &QCheckBox::toggled,
+            [=](bool checked) { emit settingChanged(Settings::PTYSupport, checked); });
     connect(this, &ControlPanel::settingChanged, settings, &Settings::settingChanged);
 
     applySessionSettings(session);
@@ -80,6 +87,8 @@ ControlPanel::ControlPanel(QWidget *parent, Settings *settings)
     connect(m_bt_open, &QPushButton::clicked, this, &ControlPanel::toggleDevice);
     connect(m_combo_Baud, static_cast<void (QComboBox::*)(int)>(&QComboBox::activated), this,
             &ControlPanel::customBaudRate);
+    connect(m_combo_device, static_cast<void (QComboBox::*)(int)>(&QComboBox::activated), this,
+            &ControlPanel::customDevice);
 }
 
 /**
@@ -187,6 +196,26 @@ void ControlPanel::customBaudRateSet()
     settingChanged(Settings::BaudRate, m_baud_edit->text().toInt());
 }
 
+void ControlPanel::customDevice(int index)
+{
+    Q_UNUSED(index);
+    if (m_combo_device->currentData() == -1) {
+        m_combo_device->setEditable(true);
+
+        m_device_edit = m_combo_device->lineEdit();
+        m_device_edit->setValidator(m_deviceValidator);
+        m_device_edit->selectAll();
+        connect(m_device_edit, &QLineEdit::editingFinished, this, &ControlPanel::customDeviceSet);
+    }
+}
+
+void ControlPanel::customDeviceSet()
+{
+    m_combo_device->setEditable(false);
+    m_combo_device->setItemText(m_combo_device->currentIndex(), m_device_edit->text());
+    settingChanged(Settings::Device, m_device_edit->text());
+}
+
 void ControlPanel::applySessionSettings(Settings::Session session)
 {
     int index = m_combo_Baud->findText(QString::number(session.baudRate));
@@ -266,63 +295,29 @@ void ControlPanel::applySessionSettings(Settings::Session session)
     m_check_reconnect->setChecked(session.autoReconnect);
 }
 
+// this function call will be called only once, when starting application
+// so it's not required to build full list of available ports here
+// later this list will be recreated by DeviceCombo::refill() call each time when click on it
 void ControlPanel::fillDeviceCombo(const QString &deviceName)
 {
+    m_combo_device->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     m_combo_device->clear();
-    int numberDevices = 0;
-    for (auto info : QSerialPortInfo::availablePorts()) {
-#ifdef Q_OS_WIN
-        m_combo_device->addItem(info.portName());
-#else
-        m_combo_device->addItem(info.systemLocation());
-#endif
-        if (info.isValid()) {
-            QString deviceInfo = QString("%1 %2\n%3:%4 "
-#if QT_VERSION < QT_VERSION_CHECK(5, 3, 0)
-                                         )
-#else
-                                         "# %5")
-#endif
-                                     .arg(info.manufacturer())
-                                     .arg(info.description())
-                                     .arg(info.vendorIdentifier())
-                                     .arg(info.productIdentifier())
-#if QT_VERSION < QT_VERSION_CHECK(5, 3, 0)
-                ;
-#else
-                                     .arg(info.serialNumber());
-#endif
-            m_combo_device->setItemData(numberDevices, deviceInfo, Qt::ToolTipRole);
-            QVariant temp = m_combo_device->itemData(numberDevices, Qt::ToolTipRole);
-        } else {
-            m_combo_device->setItemData(numberDevices, tr("Not a valid device"), Qt::ToolTipRole);
-        }
-        numberDevices++;
-    }
+
     connect(m_combo_device, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), [=](int index) {
         emit settingChanged(Settings::Device, m_combo_device->currentText());
-        // unfortunately, this is not working - itemDate returns an invalid QVariant
-        m_combo_device->setToolTip(m_combo_device->itemData(index, Qt::ToolTipRole).toString());
     });
 
+    // adding single device which was used previously and stores in current profile
+    // otherwise show suggestion to select a port, actuak for very first program usage
     if (!deviceName.isEmpty()) {
-        if (numberDevices) {
-            int index = m_combo_device->findText(deviceName);
-            if (index != -1) {
-                // found something - work done!
-                m_combo_device->setCurrentIndex(index);
-                return;
-            }
-        }
-        // maybe it's not connected at the moment
-        // let's add it anyway to the list of devices since the
-        // user might wan't to reconnect it
         m_combo_device->addItem(deviceName);
-        m_combo_device->setCurrentIndex(numberDevices);
-    } else {
-        // use the first available port as default
-        m_combo_Baud->setCurrentIndex(0);
+        m_combo_device->setCurrentIndex(0);
     }
+    else {
+//        m_combo_device->addItem(QStringLiteral("Select port please"));
+        m_combo_device->setPlaceholderText(QStringLiteral("Select port please"));
+    }
+
 }
 
 void ControlPanel::fillBaudCombo()

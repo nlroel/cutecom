@@ -54,6 +54,7 @@ public:
         UdpRemotePort,
         TcpLocalPort,
         AutoReconnect,
+        PTYSupport,
         CurrentSession
     };
 
@@ -74,6 +75,7 @@ public:
         quint16 udpRemotePort;
         quint16 tcpLocalPort;
         bool autoReconnect;
+        bool ptySupport;
     };
 
     enum LineTerminator { LF = 0, CR, CRLF, NONE, HEX };

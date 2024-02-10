@@ -293,7 +293,7 @@
        </sizepolicy>
       </property>
       <property name="toolTip">
-       <string>Provides QTEngine auto-generated list of devices and one previosly used, even if it's offline.</string>
+       <string>Provides QTEngine auto-generated list of devices and one previously used, even if it's offline.</string>
       </property>
      </widget>
     </item>

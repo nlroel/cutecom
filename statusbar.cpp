@@ -70,12 +70,12 @@ void StatusBar::sessionChanged(const Settings::Session &session)
 
     // show another message when PTY support is enabled, to be more clear that they will be ignored
     QString connectionParameter;
-    if (session.ptySupport == false) {
+    if (!session.ptySupport) {
         connectionParameter
             = QString("%1 @ %2-%3-%4").arg(session.baudRate).arg(session.dataBits).arg(parity).arg(stopBits);
     }
     else {
-        connectionParameter = "PTY support is ON - port parameters are ignored";
+        connectionParameter = tr("PTY support is ON - port parameters are ignored");
     }
     m_lb_portparams->setText(connectionParameter);
 

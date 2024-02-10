@@ -315,7 +315,7 @@ void ControlPanel::fillDeviceCombo(const QString &deviceName)
     }
     else {
 //        m_combo_device->addItem(QStringLiteral("Select port please"));
-        m_combo_device->setPlaceholderText(QStringLiteral("Select port please"));
+        m_combo_device->setPlaceholderText(QStringLiteral(tr("Select port please")));
     }
 
 }

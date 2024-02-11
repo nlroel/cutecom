@@ -32,7 +32,10 @@ void DeviceCombo::showPopup()
 
 void DeviceCombo::refill()
 {
+    // Temporary block signals due to setCurrentIndex calls
+    blockSignals(true);
     QString selection = currentText();
+    QString manual_item = itemText(findData(-1));
     clear();
     int numberDevices = 0;
     for (auto info : QSerialPortInfo::availablePorts()) {
@@ -65,9 +68,13 @@ void DeviceCombo::refill()
     }
 
     // add entry which later allows to modify device name
-    addItem(QStringLiteral("Custom"), -1);
-    setItemData(numberDevices, tr("Use this to manually "
-        "customize device name"), Qt::ToolTipRole);
+    // Note: if this item is selected and not modified,
+    // the settingChanged signal will NOT be fired,
+    // and thus the term "Custom" will NOT be displayed in statusbar.
+    // See ControlPanel::fillDeviceCombo()
+    insertSeparator(90); // append this separator at the end
+    addItem((manual_item.isEmpty()) ? QStringLiteral("Custom") : manual_item, -1);
+    setItemData(numberDevices, tr("Use this to manually customize device name"), Qt::ToolTipRole);
     numberDevices++;
 
     int index = findText(selection);
@@ -86,9 +93,14 @@ void DeviceCombo::refill()
         // error/unconnected colour since we will get no notification
         // about devices beeing removed or attached
         // which is our problem in the first place
-        addItem(selection);
-        setItemData(numberDevices, tr("Manually added or "
-            "currently missing device"), Qt::ToolTipRole);
-        setCurrentIndex(numberDevices);
+        index = findData(-1);
+        if (index != -1) {
+            setCurrentIndex(index);
+            if (!selection.isEmpty())
+                setItemText(index, selection);
+            setItemData(index, tr("Manually added or currently missing device"), Qt::ToolTipRole);
+            setCurrentIndex(numberDevices);
+        }
     }
+    blockSignals(false);
 }

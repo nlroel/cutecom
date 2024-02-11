@@ -302,6 +302,9 @@ void ControlPanel::fillDeviceCombo(const QString &deviceName)
     m_combo_device->clear();
 
     connect(m_combo_device, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), [=](int index) {
+        // Do not want to see "Custom" string in status bar
+        if (m_combo_device->currentText() == QStringLiteral("Custom"))
+            return;
         emit settingChanged(Settings::Device, m_combo_device->currentText());
     });
 

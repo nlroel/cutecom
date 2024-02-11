@@ -64,6 +64,7 @@ void DeviceCombo::refill()
         } else {
             setItemData(numberDevices, tr("Not a valid device"), Qt::ToolTipRole);
         }
+        setItemIcon(numberDevices, QIcon(style()->standardIcon(QStyle::SP_DialogApplyButton)));
         numberDevices++;
     }
 

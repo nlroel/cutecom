@@ -98,6 +98,17 @@ private:
      */
     void changeVisibilityOfRTSandDTRCheckboxes(int index);
 
+
+    /**
+     * @brief   Designed to catch QCheckBox::toggled(bool) signal. Its roles is to set the
+     *          proper visibility of RTS and DTR checkboxes, and settings which depends
+     *          on selected status of PTY support.
+     *          If user selects the current device as a PTY one, then RTS and DTR checkboxes,
+     *          and baudrate, databits, parity, stopbits, flowcontrol settings are being invisible.
+     * @param   index   QCheckBox checked status.
+     */
+    void changeVisibilityOfRTSandDTRCheckboxes(bool pty_checked);
+
 private:
     int m_x;
     int m_y;

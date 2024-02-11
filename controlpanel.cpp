@@ -59,7 +59,6 @@ ControlPanel::ControlPanel(QWidget *parent, Settings *settings)
     m_check_lineBreak->setChecked(session.showCtrlCharacters);
     m_check_timestamp->setChecked(session.showTimestamp);
     m_check_reconnect->setChecked(session.autoReconnect);
-    m_check_pty_support->setChecked(session.ptySupport);
 
     connect(m_check_lineBreak, &QCheckBox::toggled,
             [=](bool checked) { emit settingChanged(Settings::ShowCtrlCharacters, checked); });
@@ -74,13 +73,14 @@ ControlPanel::ControlPanel(QWidget *parent, Settings *settings)
     applySessionSettings(session);
 
     connect(m_bt_logfileDialog, &QToolButton::clicked, this, &ControlPanel::chooseLogFile);
+    connect(m_check_pty_support, &QCheckBox::toggled, this,
+            static_cast<void (ControlPanel::*)(bool)>(&ControlPanel::changeVisibilityOfRTSandDTRCheckboxes));
 
     setAutoFillBackground(true);
     //    setWindowOpacity(0.1);
     m_bt_open->setCheckable(true);
     // Disable RTS and CTS checkboxes during construction
-    m_rts_line->setEnabled(false);
-    m_dtr_line->setEnabled(false);
+    m_check_pty_support->setChecked(session.ptySupport);
 
     // Connect button signal to slot
     connect(m_panel_settings, &QTabWidget::tabBarClicked, this, &ControlPanel::tabClicked);
@@ -163,6 +163,7 @@ void ControlPanel::toggleDevice(bool open)
         m_dtr_line->setEnabled(true);
 
         m_panel_settings->setEnabled(false);
+        m_check_pty_support->setEnabled(false);
         m_bt_open->setText(tr("Cl&ose"));
         emit openDeviceClicked();
     } else {
@@ -171,6 +172,7 @@ void ControlPanel::toggleDevice(bool open)
         m_dtr_line->setEnabled(false);
 
         m_panel_settings->setEnabled(true);
+        m_check_pty_support->setEnabled(true);
         emit closeDeviceClicked();
         m_bt_open->setText(tr("&Open"));
     }
@@ -289,10 +291,6 @@ void ControlPanel::applySessionSettings(Settings::Session session)
         else
             emit settingChanged(Settings::OpenMode, m_combo_Mode->currentData());
     }
-
-    m_check_lineBreak->setChecked(session.showCtrlCharacters);
-    m_check_timestamp->setChecked(session.showTimestamp);
-    m_check_reconnect->setChecked(session.autoReconnect);
 }
 
 // this function call will be called only once, when starting application
@@ -351,7 +349,7 @@ void ControlPanel::fillFlowCombo()
     // Connect flow-control's combobox index changed signal to the slot that sets the visibility of RTS and DTR
     // checkboxes
     connect(m_combo_flowControl, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this,
-            &ControlPanel::changeVisibilityOfRTSandDTRCheckboxes);
+            static_cast<void (ControlPanel::*)(int)>(&ControlPanel::changeVisibilityOfRTSandDTRCheckboxes));
 }
 
 void ControlPanel::fillParityCombo()
@@ -426,4 +424,23 @@ void ControlPanel::changeVisibilityOfRTSandDTRCheckboxes(int index)
             m_dtr_line->setVisible(true);
         }
     }
+}
+
+void ControlPanel::changeVisibilityOfRTSandDTRCheckboxes(bool pty_checked)
+{
+    QVariant current_data = m_combo_flowControl->currentData();
+    if (!current_data.isValid())
+        return;
+
+    auto data = static_cast<QSerialPort::FlowControl>(current_data.toInt());
+    if (QSerialPort::FlowControl::HardwareControl != data) {
+        m_rts_line->setVisible(!pty_checked);
+        m_dtr_line->setVisible(!pty_checked);
+    }
+
+    m_combo_Baud->setDisabled(pty_checked);
+    m_combo_dataBits->setDisabled(pty_checked);
+    m_combo_parity->setDisabled(pty_checked);
+    m_combo_stopBits->setDisabled(pty_checked);
+    m_combo_flowControl->setDisabled(pty_checked);
 }

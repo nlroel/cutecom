@@ -69,6 +69,7 @@ public:
 
 private:
     void fillBaudCombo();
+    void fillBaudUnitCombo();
     void fillFlowCombo();
     void fillParityCombo();
     void fillDataBitCombo();

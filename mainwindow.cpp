@@ -371,7 +371,7 @@ void MainWindow::openDevice()
         m_deviceState = DEVICE_OPEN;
         // printDeviceInfo(); // debugging
 
-        m_device->setBaudRate(static_cast<qint32>(session.baudRate));
+        m_device->setBaudRate(static_cast<qint32>(session.baudRate) * static_cast<qint32>(session.baudRateUnit));
         m_device->setDataBits(session.dataBits);
         m_device->setParity(session.parity);
         m_device->setStopBits(session.stopBits);

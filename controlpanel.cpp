@@ -47,6 +47,7 @@ ControlPanel::ControlPanel(QWidget *parent, Settings *settings)
 
     fillDeviceCombo(session.device);
     fillBaudCombo();
+    fillBaudUnitCombo();
     fillDataBitCombo();
     fillStopBitCombo();
     fillParityCombo();
@@ -201,6 +202,18 @@ void ControlPanel::applySessionSettings(Settings::Session session)
         }
     }
 
+    index = m_combo_unit->findData(QString::number(session.baudRateUnit));
+    if (index != -1) {
+        m_combo_unit->setCurrentIndex(index);
+    } else {
+        current_index = m_combo_unit->currentIndex();
+        index = m_combo_unit->findData(1);
+        if (index != -1 && index != current_index)
+            m_combo_unit->setCurrentIndex(index);
+        else
+            emit settingChanged(Settings::BaudRateUnit, m_combo_unit->currentData());
+    }
+
     index = m_combo_dataBits->findData(session.dataBits);
     if (index != -1) {
         m_combo_dataBits->setCurrentIndex(index);
@@ -230,7 +243,7 @@ void ControlPanel::applySessionSettings(Settings::Session session)
         m_combo_stopBits->setCurrentIndex(index);
     } else {
         current_index = m_combo_stopBits->currentIndex();
-        int index = m_combo_stopBits->findData(QSerialPort::OneStop);
+        index = m_combo_stopBits->findData(QSerialPort::OneStop);
         if (index != -1 && index != current_index)
             m_combo_stopBits->setCurrentIndex(index);
         else
@@ -339,8 +352,23 @@ void ControlPanel::fillBaudCombo()
 
     connect(m_combo_Baud, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), [=]() {
         int custom = m_combo_Baud->currentData().toInt();
+        if (custom != -1)
+            // Baud unit for built-in speeds
+            m_combo_unit->setCurrentIndex(0);
         emit settingChanged(Settings::BaudRate,
                             (custom == -1) ? m_combo_Baud->currentText() : m_combo_Baud->currentData());
+    });
+}
+
+void ControlPanel::fillBaudUnitCombo()
+{
+    m_combo_unit->addItem(QStringLiteral("Bauds"), 1);
+    m_combo_unit->addItem(QStringLiteral("kBd"), 1000);
+    m_combo_unit->addItem(QStringLiteral("MBd"), 1000000);
+    m_combo_unit->setCurrentIndex(0);
+
+    connect(m_combo_unit, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), [=]() {
+        emit settingChanged(Settings::BaudRateUnit, m_combo_unit->currentData());
     });
 }
 

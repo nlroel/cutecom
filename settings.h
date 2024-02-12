@@ -33,6 +33,7 @@ public:
     enum Options {
         Device,
         BaudRate,
+        BaudRateUnit,
         DataBits,
         StopBits,
         Parity,
@@ -60,6 +61,7 @@ public:
     struct Session {
         QString device;
         quint32 baudRate;
+        quint32 baudRateUnit;
         QSerialPort::DataBits dataBits;
         QSerialPort::Parity parity;
         QSerialPort::StopBits stopBits;

@@ -45,6 +45,9 @@ void Settings::settingChanged(Settings::Options option, QVariant setting)
     case BaudRate:
         session.baudRate = setting.toUInt();
         break;
+    case BaudRateUnit:
+        session.baudRateUnit = setting.toUInt();
+        break;
     case StopBits:
         session.stopBits = static_cast<QSerialPort::StopBits>(setting.toInt());
         break;
@@ -177,6 +180,7 @@ void Settings::readSessionSettings(QSettings &settings)
          * the control panel. It's a workaround though.
          */
         session.baudRate = settings.value("BaudRate", 115200).toUInt();
+        session.baudRateUnit = settings.value("BaudRateUnit", 1).toUInt();
         session.dataBits = (readUIntSetting(settings, QStringLiteral("DataBits"), &value))
                                ? static_cast<QSerialPort::DataBits>(value)
                                : QSerialPort::Data8;
@@ -271,6 +275,7 @@ const Settings::Session Settings::getCurrentSession()
 
         Settings::Session session;
         session.baudRate = 115200;
+        session.baudRateUnit = 1;
         session.dataBits = QSerialPort::Data8;
         session.parity = QSerialPort::NoParity;
         session.stopBits = QSerialPort::OneStop;
@@ -321,6 +326,7 @@ void Settings::saveSessionSettings()
             settings.setValue("name", iter.key());
             Session session = iter.value();
             settings.setValue("BaudRate", session.baudRate);
+            settings.setValue("BaudRateUnit", session.baudRateUnit);
             settings.setValue("DataBits", session.dataBits);
             settings.setValue("Parity", session.parity);
             settings.setValue("StopBits", session.stopBits);

@@ -68,8 +68,24 @@ void StatusBar::sessionChanged(const Settings::Session &session)
         break;
     }
 
+    QString baudRateUnit;
+    switch (session.baudRateUnit) {
+    case 1:
+        baudRateUnit = QStringLiteral("Bd");
+        break;
+    case 1000:
+        baudRateUnit = QStringLiteral("kBd");
+        break;
+    case 1000000:
+        baudRateUnit = QStringLiteral("MBd");
+        break;
+    default:
+        break;
+    }
+
     QString connectionParameter
-        = QString("%1 @ %2-%3-%4").arg(session.baudRate).arg(session.dataBits).arg(parity).arg(stopBits);
+        = QString("%1 %2 @ %3-%4-%5").arg(session.baudRate).arg(baudRateUnit).arg(session.dataBits).arg(parity).arg(stopBits);
+
     m_lb_portparams->setText(connectionParameter);
 
     if (!session.device.isEmpty())

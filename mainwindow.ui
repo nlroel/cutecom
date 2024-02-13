@@ -368,14 +368,6 @@
     <string>Find</string>
    </property>
   </action>
-  <action name="m_actionPluginMacros">
-   <property name="checkable">
-    <bool>false</bool>
-   </property>
-   <property name="text">
-    <string>Add macros</string>
-   </property>
-  </action>
   <action name="m_actionAddPluginMacros">
    <property name="checkable">
     <bool>false</bool>

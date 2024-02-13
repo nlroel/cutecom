@@ -30,6 +30,10 @@ int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
 
+    QTranslator translator;
+    if (translator.load(QLocale(), QLatin1String("CuteCom"), QLatin1String("_"), QLatin1String(":/i18n")))
+        a.installTranslator(&translator);
+
     QCommandLineParser parser;
     parser.setApplicationDescription(
         QCoreApplication::translate("main", "CuteCom - Serial Terminal %1").arg(CuteCom_VERSION));

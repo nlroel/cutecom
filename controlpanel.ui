@@ -290,7 +290,7 @@
     <item>
      <widget class="QCheckBox" name="m_rts_line">
       <property name="toolTip">
-       <string>The RTS line is set to logic HIGH when checked. Note that in RS232C the negative logic is used.</string>
+       <string>The RTS (Request To Send) line is set to logic HIGH when checked. Note that in RS232C the negative logic is used.</string>
       </property>
       <property name="text">
        <string>RTS</string>
@@ -300,7 +300,7 @@
     <item>
      <widget class="QCheckBox" name="m_dtr_line">
       <property name="toolTip">
-       <string>The DTR line is set to logic HIGH when checked. Note that in RS232C the negative logic is used.</string>
+       <string>The DTR (Data Terminal Ready) line is set to logic HIGH when checked. Note that in RS232C the negative logic is used.</string>
       </property>
       <property name="text">
        <string>DTR</string>

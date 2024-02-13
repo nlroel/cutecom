@@ -358,7 +358,7 @@ void MainWindow::openDevice()
 
     if (session.device.isEmpty()) {
 
-        QMessageBox::warning(this, tr("Opening not possible."), tr("No device has been specified"));
+        QMessageBox::warning(this, tr("Opening not possible"), tr("No device has been specified"));
 
         controlPanel->closeDevice();
         return;

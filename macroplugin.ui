@@ -265,7 +265,7 @@
        </rect>
       </property>
       <property name="toolTip">
-       <string>Open macro settings dialog</string>
+       <string>Unload module</string>
       </property>
       <property name="text">
        <string>Unload</string>

@@ -346,9 +346,9 @@ void ControlPanel::fillBaudCombo()
 
 void ControlPanel::fillFlowCombo()
 {
-    m_combo_flowControl->addItem(QStringLiteral("None"), QSerialPort::NoFlowControl);
-    m_combo_flowControl->addItem(QStringLiteral("Hardware"), QSerialPort::HardwareControl);
-    m_combo_flowControl->addItem(QStringLiteral("Software"), QSerialPort::SoftwareControl);
+    m_combo_flowControl->addItem(tr("None"), QSerialPort::NoFlowControl);
+    m_combo_flowControl->addItem(tr("Hardware (RTS/CTS)"), QSerialPort::HardwareControl);
+    m_combo_flowControl->addItem(tr("Software (XON/XOFF)"), QSerialPort::SoftwareControl);
 
     connect(m_combo_flowControl, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged),
             [=]() { emit settingChanged(Settings::FlowControl, m_combo_flowControl->currentData()); });
@@ -361,7 +361,7 @@ void ControlPanel::fillFlowCombo()
 
 void ControlPanel::fillParityCombo()
 {
-    m_combo_parity->addItem(QStringLiteral("None"), QSerialPort::NoParity);
+    m_combo_parity->addItem(tr("None", "parity context"), QSerialPort::NoParity);
     m_combo_parity->addItem(QStringLiteral("Even"), QSerialPort::EvenParity);
     m_combo_parity->addItem(QStringLiteral("Odd"), QSerialPort::OddParity);
     m_combo_parity->addItem(QStringLiteral("Space"), QSerialPort::SpaceParity);

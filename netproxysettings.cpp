@@ -332,7 +332,7 @@ void NetProxySettings::helpMsgUdp(void)
                           "and IP which is set in the settings.\n\n"
                           "For obvious reasons, using the same UDP port for\n"
                           "listen and send is not allowed as it may lead to\n"
-                          "an infinite tx/rx loop\n");
+                          "an infinite Tx/Rx loop.\n");
 
     QMessageBox::information(this, tr("How to use UDP forwarding"), help_str);
 }

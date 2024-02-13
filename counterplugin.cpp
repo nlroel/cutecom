@@ -127,7 +127,7 @@ void CounterPlugin::removePlugin(bool) { emit unload(m_plugin); }
  */
 void CounterPlugin::helpMsg(void)
 {
-    QString help_str = tr("This plugin provides a TX/RX byte counting functionality.\n"
+    QString help_str = tr("This plugin provides a Tx/Rx byte counting functionality.\n"
                           "This is useful in cases that you need to either count the\n"
                           "bytes of a transaction or verify that the correct number of\n"
                           "bytes has beed send or received.\n\n"
@@ -135,7 +135,7 @@ void CounterPlugin::helpMsg(void)
                           "the MTx/MRx. Also, you can clear those values independently.\n\n"
                           "Press 'C' to clear the Tx/Rx values\n"
                           "Press 'M' to store the Tx/Rx to MTx/MRx\n"
-                          "Press 'CM' to clear the MTx/Rx values\n");
+                          "Press 'CM' to clear the MTx/MRx values\n");
 
     QMessageBox::information(this, tr("How to use TCP forwarding"), help_str);
 }

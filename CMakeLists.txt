@@ -27,6 +27,7 @@ find_package(Qt5Core REQUIRED)
 find_package(Qt5Gui REQUIRED)
 find_package(Qt5SerialPort REQUIRED)
 find_package(Qt5Network REQUIRED)
+find_package(Qt5LinguistTools REQUIRED)
 
 qt5_wrap_ui(uiHeaders controlpanel.ui  mainwindow.ui statusbar.ui sessionmanager.ui searchpanel.ui
     macroplugin.ui macrosettings.ui netproxyplugin.ui netproxysettings.ui counterplugin.ui)
@@ -42,6 +43,12 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
 
 set(exeType)
 set(binInstallDir "${CMAKE_INSTALL_BINDIR}")
+
+# Qt6 migration tip: Use qt_add_translations instead and purge resources.qrc from /i18n prefix
+set(TS_FILES
+    CuteCom_fr_FR.ts
+)
+qt5_create_translation(QM_FILES ${CMAKE_SOURCE_DIR} ${TS_FILES})
 
 if(APPLE)
    set(exeType MACOSX_BUNDLE)

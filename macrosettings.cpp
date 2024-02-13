@@ -38,7 +38,7 @@ MacroSettings::MacroSettings(QPushButton **mainButtons, QWidget *parent)
     , m_mainForm(parent)
 {
     setupUi(this);
-    this->setWindowTitle("Macro Settings");
+    this->setWindowTitle(tr("Macro Settings"));
     /* Create an array of macro objects in order to make code simpler */
     m_macros = new macro_item *[NUM_OF_BUTTONS] {
         MACRO_ITEM(m_le_macro_txt_1, m_le_macro_bt_txt_1, m_sb_macro_tmr_1, m_bt_macro_1, m_cb_enable_macro_tmr_1,

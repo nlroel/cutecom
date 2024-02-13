@@ -27,6 +27,9 @@ ui_*.h
 Makefile*
 *-build-*
 
+# QtLinguist
+*.qm
+
 # QtCreator
 
 *.autosave

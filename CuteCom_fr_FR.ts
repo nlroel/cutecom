@@ -144,19 +144,26 @@
     </message>
     <message>
         <location filename="controlpanel.cpp" line="349"/>
-        <location filename="controlpanel.cpp" line="364"/>
         <source>None</source>
-        <translation>Aucune</translation>
+        <translation>Aucun</translation>
     </message>
     <message>
         <location filename="controlpanel.cpp" line="350"/>
-        <source>Hardware</source>
-        <translation>Matériel</translation>
+        <source>Hardware (RTS/CTS)</source>
+        <oldsource>Hardware</oldsource>
+        <translation>Matériel (RTS/CTS)</translation>
     </message>
     <message>
         <location filename="controlpanel.cpp" line="351"/>
-        <source>Software</source>
-        <translation>Logiciel</translation>
+        <source>Software (XON/XOFF)</source>
+        <oldsource>Software</oldsource>
+        <translation>Logiciel (XON/XOFF)</translation>
+    </message>
+    <message>
+        <location filename="controlpanel.cpp" line="364"/>
+        <source>None</source>
+        <comment>parity context</comment>
+        <translation>Aucune</translation>
     </message>
     <message>
         <location filename="controlpanel.cpp" line="399"/>

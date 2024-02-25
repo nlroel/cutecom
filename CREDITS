@@ -75,6 +75,14 @@ Andras Biro
 Windows related fixes
 Auto reconnect feature
 
+Oleksii Zagorskyi <oleksii.zagorskyi@gmail.com>
+Support of PTY
+Support of custom devices
+
+Pierre Vignet <ysard@users.noreply.github.com>
+Improve the support of PTY & custom devices
+Fix various bugs
+
 IDEAS - still a ToDo:
 ====================================
 

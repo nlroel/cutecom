@@ -85,6 +85,8 @@ private:
     void toggleDevice(bool open);
     void customBaudRate(int index);
     void customBaudRateSet();
+    void customDevice(int index);
+    void customDeviceSet();
     void chooseLogFile();
 
     /**
@@ -96,12 +98,25 @@ private:
      */
     void changeVisibilityOfRTSandDTRCheckboxes(int index);
 
+
+    /**
+     * @brief   Designed to catch QCheckBox::toggled(bool) signal. Its roles is to set the
+     *          proper visibility of RTS and DTR checkboxes, and settings which depends
+     *          on selected status of PTY support.
+     *          If user selects the current device as a PTY one, then RTS and DTR checkboxes,
+     *          and baudrate, databits, parity, stopbits, flowcontrol settings are being invisible.
+     * @param   index   QCheckBox checked status.
+     */
+    void changeVisibilityOfRTSandDTRCheckboxes(bool pty_checked);
+
 private:
     int m_x;
     int m_y;
     bool m_menuVisible;
     QIntValidator *m_baudValidator;
+    QRegularExpressionValidator *m_deviceValidator;
     QLineEdit *m_baud_edit;
+    QLineEdit *m_device_edit;
     QIcon showIcon;
     QIcon hideIcon;
 };

@@ -25,22 +25,22 @@ DataHighlighter::DataHighlighter(QTextDocument *parent)
     : QSyntaxHighlighter(parent)
 {
     m_format_time.setForeground(Qt::darkGreen);
-    m_pattern_time = new QRegExp("\\d{2,2}:\\d{2,2}:\\d{2,2}:\\d{3,3} ");
+    m_pattern_time = new QRegularExpression("\\d{2,2}:\\d{2,2}:\\d{2,2}:\\d{3,3} ");
     m_format_bytes.setForeground(QColor(120, 180, 200));
     QFont font;
     font.setFamily(font.defaultFamily());
     font.setPointSize(10);
     m_format_bytes.setFont(font);
-    m_pattern_bytes = new QRegExp("^\\d{8} ");
+    m_pattern_bytes = new QRegularExpression("^\\d{8} ");
     m_format_ctrl.setForeground(Qt::darkRed);
     m_format_ctrl.setFontWeight(QFont::Bold);
-    m_pattern_ctrl = new QRegExp("[\\x240A\\x240D\\x21E5]");
+    m_pattern_ctrl = new QRegularExpression("[\\x240A\\x240D\\x21E5]");
     font = QFont("Monospace");
     font.setStyleHint(QFont::Courier);
     font.setPointSize(10);
     m_format_hex.setFont(font);
     m_format_hex.setForeground(Qt::darkMagenta);
-    m_pattern_hex = new QRegExp("<0x[\\da-f]{2}>");
+    m_pattern_hex = new QRegularExpression("<0x[\\da-f]{2}>");
     m_format_search.setBackground(QColor(230, 230, 180));
     m_format_search.setForeground(QColor(50, 50, 180));
 }
@@ -67,33 +67,32 @@ void DataHighlighter::highlightBlock(const QString &text)
 {
     if (text.isEmpty())
         return;
-    int index = m_pattern_time->indexIn(text);
-    if (index >= 0)
-        setFormat(index, m_pattern_time->matchedLength(), m_format_time);
+    QRegularExpressionMatch match = m_pattern_time->match(text);
+    if (match.hasMatch())
+        setFormat(match.capturedStart(), match.capturedLength(0), m_format_time);
 
-    index = m_pattern_bytes->indexIn(text);
-    if (index >= 0)
-        setFormat(index, m_pattern_bytes->matchedLength(), m_format_bytes);
+    match = m_pattern_bytes->match(text);
+    if (match.hasMatch())
+        setFormat(match.capturedStart(), match.capturedLength(0), m_format_bytes);
 
-    index = m_pattern_ctrl->indexIn(text, 0);
-    while (index >= 0) {
-        setFormat(index, 1, m_format_ctrl);
-        index = m_pattern_ctrl->indexIn(text, index + 1);
+    QRegularExpressionMatchIterator global_match = m_pattern_ctrl->globalMatch(text);
+    while (global_match.hasNext()) {
+        QRegularExpressionMatch match = global_match.next();
+        setFormat(match.capturedStart(), 1, m_format_ctrl);
     }
 
-    index = m_pattern_hex->indexIn(text, 0);
-    int l = 0;
-    while (index >= 0) {
-        l = m_pattern_hex->matchedLength();
-        setFormat(index, l, m_format_hex);
-        index = m_pattern_hex->indexIn(text, index + l);
+    global_match = m_pattern_hex->globalMatch(text);
+    while (global_match.hasNext()) {
+        QRegularExpressionMatch match = global_match.next();
+
+        setFormat(match.capturedStart(), match.capturedLength(0), m_format_hex);
     }
 
     if (m_searchString.isEmpty())
         return;
 
     const int length = m_searchString.length();
-    index = text.indexOf(m_searchString, 0, Qt::CaseInsensitive);
+    int index = text.indexOf(m_searchString, 0, Qt::CaseInsensitive);
     while (index >= 0) {
         setFormat(index, length, m_format_search);
         index = text.indexOf(m_searchString, index + length, Qt::CaseInsensitive);

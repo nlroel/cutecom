@@ -157,7 +157,7 @@ protected:
     /// @brief Overrides to emit focusIn() on focusInEvent().
     void focusInEvent(QFocusEvent *event) override;
     /// @brief Overrides to emit focusIn() on enterEvent().
-    void enterEvent(QEvent *event) override;
+    void enterEvent(QEnterEvent *event) override;
 
 private:
     /// @brief Stores assigned control character.

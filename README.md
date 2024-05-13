@@ -10,13 +10,11 @@ It is written using the [Qt library](http://www.qt.io/) originally created by Tr
 
 ### History
 
-The current CuteCom-version has being reimplemented using Qt 5 switching to the now available QSerialport.
-The GUI was facelifted and amongst other features a session support was added.
-Session support comes in handy if you have two or more devices connected, each of it talking 
+The current CuteCom-version is based on Qt 6 using QSerialport (starting with version 0.60.0)
+It features session support which comes in handy if you have two or more devices connected, each of it talking 
 in different baudrates or other connection parameters. The command history is stored for each individual session since
 different devices may provide a different set of commands.
 Features enhancements of various forks have been included see [**_CREDITS_**](CREDITS) for a complete list.
-Version 0.30.0 is the first public release after the reimplementation.
 
 ### Features:
 
@@ -53,7 +51,7 @@ CuteCom is using [GitLabCI](./CI.md).
 
 #### Requirements for Building:
 
-*   CuteCom 0.30.0 +: Qt >= 5.3, CMake >= 2.8.12
+*   Qt >= 6.6, QtSerialPort6, CMake >= 3.5
 *   on linux look for the qt5 development packages including QSerialport
 *   Since C++C11 features are used a gcc supporting these is needed too
 
@@ -94,6 +92,9 @@ PageUp and PageDown are working for moving through the output view.
 Pressing (and holding for about 1 sec) the \[Ctrl\]-key will open a widget allowing you to add control characters into the input field.
 
 ## Previous versions:
+
+
+CuteCom version < 0.60.0: Qt >= 5.3, CMake >= 2.8.12 (2018)
 
 **_Previous version (uses Qt4):_** [cutecom-0.22.0.tar.gz,](http://cutecom.sourceforge.net/cutecom-0.22.0.tar.gz) , June 27th, 2009
 (yes, it's really only 22kb). Now also works on Mac OSX and supports more baud rates.  

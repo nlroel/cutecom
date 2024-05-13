@@ -17,7 +17,7 @@
 
 
 Name:           cutecom
-Version:        0.51.0
+Version:        0.60.0-RC1
 Release:        0
 Url:            https://gitlab.com/cutecom/cutecom
 Summary:        A graphical serial terminal 
@@ -26,8 +26,8 @@ Group:          System/X11/Terminals
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
-BuildRequires:  libqt5-qtbase-devel
-BuildRequires:  libqt5-qtserialport-devel
+BuildRequires:  qt6-base-devel
+BuildRequires:  qt6-serialport-devel
 Source:         %{name}-%{version}.tgz
 
 %description

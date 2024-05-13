@@ -194,8 +194,9 @@ MainWindow::MainWindow(QWidget *parent, const QString &session)
     connect(controlPanel, &ControlPanel::openDeviceClicked, this, &MainWindow::openDevice);
     connect(controlPanel, &ControlPanel::closeDeviceClicked, this, &MainWindow::closeDevice);
     connect(m_device,
-            static_cast<void (QSerialPort::*)(QSerialPort::SerialPortError serialPortError)>(&QSerialPort::error), this,
-            &MainWindow::handleError);
+            reinterpret_cast<void (QSerialPort::*)(QSerialPort::SerialPortError serialPortError) const>(
+                &QSerialPort::error),
+            this, &MainWindow::handleError);
     connect(m_device, &QSerialPort::readyRead, this, &MainWindow::processData);
 
     m_input_edit->installEventFilter(this);
@@ -675,7 +676,7 @@ bool MainWindow::sendString(QString *s)
     if (lineMode == Settings::HEX) // hex
     {
         QString hex = *s;
-        hex.remove(QRegExp("\\s+(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)")); // spaces except that in quotes
+        hex.remove(QRegularExpression("\\s+(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)")); // spaces except that in quotes
         if ((hex.startsWith("0x")) || (hex.startsWith("0X"))) {
             hex = hex.mid(2);
         }
@@ -824,13 +825,13 @@ void MainWindow::sendFile()
         delete m_progress;
         m_progress = new QProgressDialog(tr("Sending file..."), tr("Cancel"), 0, 100, this);
         m_progress->setMinimumDuration(100);
-        int step = data.size() / 100;
+        qsizetype step = data.size() / 100;
         if (step < 1) {
             step = 1;
         }
-        for (int i = 0; i < data.size(); i++) {
+        for (qsizetype i = 0; i < data.size(); i++) {
             if ((i % step) == 0) {
-                m_progress->setValue(i / step);
+                m_progress->setValue(static_cast<int>(i / step));
                 qApp->processEvents();
             }
             bool rc = sendByte(data.at(i), charDelay);
@@ -840,7 +841,7 @@ void MainWindow::sendFile()
                 millisleep(charDelay);
             }
             if (!rc) {
-                QMessageBox::information(this, tr("Comm error"), tr("Sending failed (%1/%2").arg(i).arg(data.count()));
+                QMessageBox::information(this, tr("Comm error"), tr("Sending failed (%1/%2").arg(i).arg(data.size()));
                 break;
             }
             if (m_progress->wasCanceled())
@@ -992,10 +993,11 @@ void MainWindow::readFromStdErr()
         return;
     }
     QString s(ba);
-    QRegExp regex(".+\\d+/ *(\\d+)k.*");
-    int pos = regex.indexIn(s);
+    QRegularExpression regex(".+\\d+/ *(\\d+)k.*");
+    QRegularExpressionMatch match = regex.match(s);
+    qsizetype pos = match.capturedStart();
     if (pos > -1) {
-        QString captured = regex.cap(1);
+        QString captured = match.captured(1);
         //      cerr<<"captured kb: -"<<captured.latin1()<<"-"<<std::endl;
         int kb = captured.toInt();
         if ((kb % m_progressStepSize) == 0) {

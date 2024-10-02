@@ -409,6 +409,7 @@ void MainWindow::openDevice()
     } else {
         QMessageBox::warning(this, tr("Opening not possible."), serialPortErrorToString(m_device->error()));
         setDeviceState(DEVICE_CLOSED);
+        controlPanel->closeDeviceExtern();
     }
 }
 

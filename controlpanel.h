@@ -67,6 +67,8 @@ public:
         m_bt_open->setChecked(false);
     }
 
+    void closeDeviceExtern();
+
 private:
     void fillBaudCombo();
     void fillFlowCombo();
@@ -83,6 +85,7 @@ private:
     }
     void toggleMenu();
     void toggleDevice(bool open);
+    void toggleDeviceExtern(bool open, bool emitSignal);
     void customBaudRate(int index);
     void customBaudRateSet();
     void chooseLogFile();

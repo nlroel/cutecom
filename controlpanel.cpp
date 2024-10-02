@@ -143,7 +143,16 @@ void ControlPanel::toggleMenu()
     }
 }
 
-void ControlPanel::toggleDevice(bool open)
+void ControlPanel::closeDeviceExtern() {
+    toggleDeviceExtern(false, false);
+    m_bt_open->setChecked(false);
+}
+
+void ControlPanel::toggleDevice(bool open) {
+    toggleDeviceExtern(open, true);
+}
+
+void ControlPanel::toggleDeviceExtern(bool open, bool emitSignal)
 {
     if (open) {
         if (m_menuVisible)
@@ -155,15 +164,21 @@ void ControlPanel::toggleDevice(bool open)
 
         m_panel_settings->setEnabled(false);
         m_bt_open->setText(tr("Cl&ose"));
-        emit openDeviceClicked();
+        if (emitSignal) {
+            emit openDeviceClicked();
+        }
     } else {
         // Disable RTS and DTR checkboxes when closing device.
         m_rts_line->setEnabled(false);
         m_dtr_line->setEnabled(false);
 
         m_panel_settings->setEnabled(true);
-        emit closeDeviceClicked();
+        if (emitSignal) {
+            emit closeDeviceClicked();
+        }
+
         m_bt_open->setText(tr("&Open"));
+        m_bt_open->setChecked(false);
     }
 }
 

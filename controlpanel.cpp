@@ -143,14 +143,13 @@ void ControlPanel::toggleMenu()
     }
 }
 
-void ControlPanel::closeDeviceExtern() {
+void ControlPanel::closeDeviceExtern()
+{
     toggleDeviceExtern(false, false);
     m_bt_open->setChecked(false);
 }
 
-void ControlPanel::toggleDevice(bool open) {
-    toggleDeviceExtern(open, true);
-}
+void ControlPanel::toggleDevice(bool open) { toggleDeviceExtern(open, true); }
 
 void ControlPanel::toggleDeviceExtern(bool open, bool emitSignal)
 {

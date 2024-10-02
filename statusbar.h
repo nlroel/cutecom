@@ -34,7 +34,7 @@ public:
     void sessionChanged(const Settings::Session &session);
     void setDeviceInfo(const QSerialPort *port);
     void setToolTip(const QSerialPort *port);
-    void setStatus(const QString& status);
+    void setStatus(const QString &status);
 };
 
 #endif // STATUSBAR_H

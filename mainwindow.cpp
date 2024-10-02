@@ -413,35 +413,54 @@ void MainWindow::openDevice()
     }
 }
 
-QString MainWindow::serialPortErrorToString(QSerialPort::SerialPortError error) {
+QString MainWindow::serialPortErrorToString(QSerialPort::SerialPortError error)
+{
     switch (error) {
-    case QSerialPort::SerialPortError::NoError: return tr("No Error");
-        case QSerialPort::SerialPortError::DeviceNotFoundError: return tr("Device Not Found");
-        case QSerialPort::SerialPortError::PermissionError: return tr("No Permission");
-        case QSerialPort::SerialPortError::OpenError: return tr("Open Error");
-        case QSerialPort::SerialPortError::WriteError: return tr("Write Error");
-        case QSerialPort::SerialPortError::ReadError: return tr("Read Error");
-        case QSerialPort::SerialPortError::ResourceError: return tr("Resource Error");
-        case QSerialPort::SerialPortError::UnsupportedOperationError: return tr("Unsupported Operation");
-        case QSerialPort::SerialPortError::UnknownError: return tr("Unknown Error");
-        case QSerialPort::SerialPortError::TimeoutError: return tr("Timeout");
-        case QSerialPort::SerialPortError::NotOpenError: return tr("Not Open Error");
+    case QSerialPort::SerialPortError::NoError:
+        return tr("No Error");
+    case QSerialPort::SerialPortError::DeviceNotFoundError:
+        return tr("Device Not Found");
+    case QSerialPort::SerialPortError::PermissionError:
+        return tr("No Permission");
+    case QSerialPort::SerialPortError::OpenError:
+        return tr("Open Error");
+    case QSerialPort::SerialPortError::WriteError:
+        return tr("Write Error");
+    case QSerialPort::SerialPortError::ReadError:
+        return tr("Read Error");
+    case QSerialPort::SerialPortError::ResourceError:
+        return tr("Resource Error");
+    case QSerialPort::SerialPortError::UnsupportedOperationError:
+        return tr("Unsupported Operation");
+    case QSerialPort::SerialPortError::UnknownError:
+        return tr("Unknown Error");
+    case QSerialPort::SerialPortError::TimeoutError:
+        return tr("Timeout");
+    case QSerialPort::SerialPortError::NotOpenError:
+        return tr("Not Open Error");
     };
     return "Unhandled Serialport Error";
 }
 
-void MainWindow::setDeviceState(DeviceState state) {
+void MainWindow::setDeviceState(DeviceState state)
+{
     m_deviceState = state;
     m_device_statusbar->setStatus(deviceStateToString(m_deviceState));
 }
 
-QString MainWindow::deviceStateToString(DeviceState state) {
+QString MainWindow::deviceStateToString(DeviceState state)
+{
     switch (state) {
-        case DeviceState::DEVICE_CLOSED: return tr("Device Closed");
-        case DeviceState::DEVICE_OPENING: return tr("Device Opening");
-        case DeviceState::DEVICE_OPEN: return tr("Device Open");
-        case DeviceState::DEVICE_CLOSING: return tr("Device Closing");
-        case DeviceState::DEVICE_RECONNECT: return tr("Device Reconnect");
+    case DeviceState::DEVICE_CLOSED:
+        return tr("Device Closed");
+    case DeviceState::DEVICE_OPENING:
+        return tr("Device Opening");
+    case DeviceState::DEVICE_OPEN:
+        return tr("Device Open");
+    case DeviceState::DEVICE_CLOSING:
+        return tr("Device Closing");
+    case DeviceState::DEVICE_RECONNECT:
+        return tr("Device Reconnect");
     }
     return "Unhandled case";
 }

@@ -60,6 +60,9 @@ private:
     void setHexOutputFormat(bool checked);
     void saveCommandHistory();
     void disableInput();
+    void setDeviceState(DeviceState state);
+    QString deviceStateToString(DeviceState state);
+    QString serialPortErrorToString(QSerialPort::SerialPortError error);
 
 private slots:
     /**

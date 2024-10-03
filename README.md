@@ -91,6 +91,17 @@ PageUp and PageDown are working for moving through the output view.
 ![Pressing Ctrl will open a widget allowing you to add control characters into the input field](ctr_characters.png)    
 Pressing (and holding for about 1 sec) the \[Ctrl\]-key will open a widget allowing you to add control characters into the input field.
 
+## FAQ
+
+### Linux
+    - Permission error
+        The user must be in the dialout group to have the permission to talk with the device.
+        ```bash
+        sudo usermod -a -G dialout <username>
+        reboot
+        ```
+
+
 ## Previous versions:
 
 

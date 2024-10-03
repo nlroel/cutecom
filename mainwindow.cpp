@@ -407,7 +407,13 @@ void MainWindow::openDevice()
             m_command_history->setEnabled(true);
         }
     } else {
-        QMessageBox::warning(this, tr("Opening not possible."), serialPortErrorToString(m_device->error()));
+        QMessageBox msgBox;
+        msgBox.setIcon(QMessageBox::Warning);
+        msgBox.setTextFormat(Qt::RichText);
+        msgBox.setWindowTitle(tr("Opening not possible."));
+        msgBox.setText(tr("Error: %1").arg(serialPortErrorToString(m_device->error())));
+        msgBox.setInformativeText(tr("<a href=\"%1\">Get Help!</a>").arg("https://gitlab.com/cutecom/cutecom#faq/"));
+        msgBox.exec();
         setDeviceState(DEVICE_CLOSED);
         controlPanel->closeDeviceExtern();
     }

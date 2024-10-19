@@ -86,6 +86,8 @@ void StatusBar::setDeviceInfo(const QSerialPort *port)
     }
 }
 
+void StatusBar::setStatus(const QString &status) { m_lb_statusName->setText(status); }
+
 void StatusBar::setToolTip(const QSerialPort *port)
 {
 

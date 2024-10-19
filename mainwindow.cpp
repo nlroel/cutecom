@@ -182,6 +182,7 @@ MainWindow::MainWindow(QWidget *parent, const QString &session)
     // setup status bar with initial infromation
     m_device_statusbar = new StatusBar(this);
     m_device_statusbar->sessionChanged(m_settings->getCurrentSession());
+    setDeviceState(m_deviceState);
     this->statusBar()->addWidget(m_device_statusbar);
     connect(m_settings, &Settings::sessionChanged, m_device_statusbar, &StatusBar::sessionChanged);
 
@@ -213,7 +214,7 @@ MainWindow::MainWindow(QWidget *parent, const QString &session)
     connect(m_settings, &Settings::autoConnectChanged, [=](bool autoConnect) {
         if (!autoConnect && m_deviceState == DEVICE_RECONNECT) {
             m_reconnectTimer.stop();
-            m_deviceState = DEVICE_CLOSING;
+            setDeviceState(DEVICE_CLOSING);
             controlPanel->closeDevice();
         }
     });
@@ -366,10 +367,10 @@ void MainWindow::openDevice()
     }
 
     m_device->setPortName(session.device);
-    m_deviceState = DEVICE_OPENING;
+    setDeviceState(DEVICE_OPENING);
     if (m_device->open(session.openMode)) {
         m_reconnectTimer.stop();
-        m_deviceState = DEVICE_OPEN;
+        setDeviceState(DEVICE_OPEN);
         // printDeviceInfo(); // debugging
 
         m_device->setBaudRate(static_cast<qint32>(session.baudRate));
@@ -405,7 +406,69 @@ void MainWindow::openDevice()
             m_bt_sendfile->setEnabled(true);
             m_command_history->setEnabled(true);
         }
+    } else {
+        QMessageBox msgBox;
+        msgBox.setIcon(QMessageBox::Warning);
+        msgBox.setTextFormat(Qt::RichText);
+        msgBox.setWindowTitle(tr("Opening not possible."));
+        msgBox.setText(tr("Error: %1").arg(serialPortErrorToString(m_device->error())));
+        msgBox.setInformativeText(tr("<a href=\"%1\">Get Help!</a>").arg("https://gitlab.com/cutecom/cutecom#faq/"));
+        msgBox.exec();
+        setDeviceState(DEVICE_CLOSED);
+        controlPanel->closeDeviceExtern();
     }
+}
+
+QString MainWindow::serialPortErrorToString(QSerialPort::SerialPortError error)
+{
+    switch (error) {
+    case QSerialPort::SerialPortError::NoError:
+        return tr("No Error");
+    case QSerialPort::SerialPortError::DeviceNotFoundError:
+        return tr("Device Not Found");
+    case QSerialPort::SerialPortError::PermissionError:
+        return tr("No Permission");
+    case QSerialPort::SerialPortError::OpenError:
+        return tr("Open Error");
+    case QSerialPort::SerialPortError::WriteError:
+        return tr("Write Error");
+    case QSerialPort::SerialPortError::ReadError:
+        return tr("Read Error");
+    case QSerialPort::SerialPortError::ResourceError:
+        return tr("Resource Error");
+    case QSerialPort::SerialPortError::UnsupportedOperationError:
+        return tr("Unsupported Operation");
+    case QSerialPort::SerialPortError::UnknownError:
+        return tr("Unknown Error");
+    case QSerialPort::SerialPortError::TimeoutError:
+        return tr("Timeout");
+    case QSerialPort::SerialPortError::NotOpenError:
+        return tr("Not Open Error");
+    };
+    return "Unhandled Serialport Error";
+}
+
+void MainWindow::setDeviceState(DeviceState state)
+{
+    m_deviceState = state;
+    m_device_statusbar->setStatus(deviceStateToString(m_deviceState));
+}
+
+QString MainWindow::deviceStateToString(DeviceState state)
+{
+    switch (state) {
+    case DeviceState::DEVICE_CLOSED:
+        return tr("Device Closed");
+    case DeviceState::DEVICE_OPENING:
+        return tr("Device Opening");
+    case DeviceState::DEVICE_OPEN:
+        return tr("Device Open");
+    case DeviceState::DEVICE_CLOSING:
+        return tr("Device Closing");
+    case DeviceState::DEVICE_RECONNECT:
+        return tr("Device Reconnect");
+    }
+    return "Unhandled case";
 }
 
 void MainWindow::disableInput()
@@ -426,7 +489,7 @@ void MainWindow::closeDevice()
 {
     m_device->clearError();
     m_device->close();
-    m_deviceState = DEVICE_CLOSED;
+    setDeviceState(DEVICE_CLOSED);
     disableInput();
     if (m_logFile.isOpen()) {
         m_logFile.flush();
@@ -1095,7 +1158,6 @@ void MainWindow::setDTRLineState(int checked)
 MainWindow::~MainWindow()
 {
     if (m_device->isOpen()) {
-        m_deviceState = DEVICE_CLOSING;
         closeDevice();
     }
     if (m_logFile.isOpen())

@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>654</width>
-    <height>16</height>
+    <width>1022</width>
+    <height>18</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -42,7 +42,7 @@
       </size>
      </property>
      <property name="text">
-      <string/>
+      <string>&lt;Device&gt;</string>
      </property>
     </widget>
    </item>
@@ -62,7 +62,21 @@
       </size>
      </property>
      <property name="text">
-      <string/>
+      <string>&lt;Connection&gt;</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="m_lb_status">
+     <property name="text">
+      <string>Status:</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="m_lb_statusName">
+     <property name="text">
+      <string>&lt;Status&gt;</string>
      </property>
     </widget>
    </item>

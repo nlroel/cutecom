@@ -34,7 +34,7 @@ DataHighlighter::DataHighlighter(QTextDocument *parent)
     m_pattern_bytes = new QRegularExpression("^\\d{8} ");
     m_format_ctrl.setForeground(Qt::darkRed);
     m_format_ctrl.setFontWeight(QFont::Bold);
-    m_pattern_ctrl = new QRegularExpression("[\\x240A\\x240D\\x21E5]");
+    m_pattern_ctrl = new QRegularExpression("[\u240A\u240D\u21E5]");
     font = QFont("Monospace");
     font.setStyleHint(QFont::Courier);
     font.setPointSize(10);

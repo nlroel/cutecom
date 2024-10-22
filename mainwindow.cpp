@@ -508,7 +508,12 @@ void MainWindow::handleError(QSerialPort::SerialPortError error)
     if (error == QSerialPort::NoError) {
         return;
     } else if (m_deviceState == DEVICE_OPEN || m_deviceState == DEVICE_OPENING || m_deviceState == DEVICE_RECONNECT) {
-        if (m_settings->getCurrentSession().autoReconnect) {
+        // Even in autoreconnect mode, some errors are a dead end
+        if (
+            m_settings->getCurrentSession().autoReconnect
+            && error != QSerialPort::UnsupportedOperationError
+            && error != QSerialPort::UnknownError
+        ) {
             m_deviceState = DEVICE_RECONNECT;
             disableInput();
             if (m_device->isOpen()) { // close the device if it was opened but

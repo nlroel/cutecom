@@ -402,16 +402,9 @@ void MainWindow::openDevice()
             m_bt_sendfile->setEnabled(true);
             m_command_history->setEnabled(true);
         }
-    } else if (m_deviceState != DEVICE_RECONNECT ){  // Do not show error popup in reconnect mode
-        QMessageBox msgBox;
-        msgBox.setIcon(QMessageBox::Warning);
-        msgBox.setTextFormat(Qt::RichText);
-        msgBox.setWindowTitle(tr("Opening not possible."));
-        msgBox.setText(tr("Error: %1").arg(serialPortErrorToString(m_device->error())));
-        msgBox.setInformativeText(tr("<a href=\"%1\">Get Help!</a>").arg("https://gitlab.com/cutecom/cutecom#faq/"));
-        msgBox.exec();
-        setDeviceState(DEVICE_CLOSED);
-        controlPanel->closeDeviceExtern();
+    } else if (m_deviceState != DEVICE_RECONNECT) {
+       controlPanel->closeDeviceExtern();
+       handleError(m_device->error());
     }
 }
 
@@ -515,9 +508,17 @@ void MainWindow::handleError(QSerialPort::SerialPortError error)
             // on hot unplug of usb2serial adapters, multiple errors will be
             // reported which is of no importance to the users.
             // reporting it once should be enough
+            setDeviceState(DEVICE_CLOSING);
+
             QString heading = (m_deviceState == DEVICE_OPENING) ? tr("Error opening device") : tr("Device Error");
-           setDeviceState(DEVICE_CLOSING);
-            QMessageBox::critical(this, heading, m_device->errorString());
+
+            QMessageBox msgBox;
+            msgBox.setIcon(QMessageBox::Critical);
+            msgBox.setTextFormat(Qt::RichText);
+            msgBox.setWindowTitle(heading);
+            msgBox.setText(tr("Error: %1").arg(serialPortErrorToString(m_device->error())));
+            msgBox.setInformativeText(tr("<a href=\"%1\">Get Help!</a>").arg("https://gitlab.com/cutecom/cutecom#faq/"));
+            msgBox.exec();
             // this will finally close the device too;
             controlPanel->closeDevice();
         }

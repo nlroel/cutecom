@@ -194,10 +194,7 @@ MainWindow::MainWindow(QWidget *parent, const QString &session)
 
     connect(controlPanel, &ControlPanel::openDeviceClicked, this, &MainWindow::openDevice);
     connect(controlPanel, &ControlPanel::closeDeviceClicked, this, &MainWindow::closeDevice);
-    connect(m_device,
-            reinterpret_cast<void (QSerialPort::*)(QSerialPort::SerialPortError serialPortError) const>(
-                &QSerialPort::error),
-            this, &MainWindow::handleError);
+    connect(m_device, &QSerialPort::errorOccurred, this, &MainWindow::handleError);
     connect(m_device, &QSerialPort::readyRead, this, &MainWindow::processData);
 
     m_input_edit->installEventFilter(this);
@@ -367,7 +364,6 @@ void MainWindow::openDevice()
     }
 
     m_device->setPortName(session.device);
-    setDeviceState(DEVICE_OPENING);
     if (m_device->open(session.openMode)) {
         m_reconnectTimer.stop();
         setDeviceState(DEVICE_OPEN);
@@ -406,7 +402,7 @@ void MainWindow::openDevice()
             m_bt_sendfile->setEnabled(true);
             m_command_history->setEnabled(true);
         }
-    } else {
+    } else if (m_deviceState != DEVICE_RECONNECT ){  // Do not show error popup in reconnect mode
         QMessageBox msgBox;
         msgBox.setIcon(QMessageBox::Warning);
         msgBox.setTextFormat(Qt::RichText);
@@ -509,7 +505,7 @@ void MainWindow::handleError(QSerialPort::SerialPortError error)
         return;
     } else if (m_deviceState == DEVICE_OPEN || m_deviceState == DEVICE_OPENING || m_deviceState == DEVICE_RECONNECT) {
         if (m_settings->getCurrentSession().autoReconnect) {
-            m_deviceState = DEVICE_RECONNECT;
+            setDeviceState(DEVICE_RECONNECT);
             disableInput();
             if (m_device->isOpen()) { // close the device if it was opened but
                 m_device->close();
@@ -520,7 +516,7 @@ void MainWindow::handleError(QSerialPort::SerialPortError error)
             // reported which is of no importance to the users.
             // reporting it once should be enough
             QString heading = (m_deviceState == DEVICE_OPENING) ? tr("Error opening device") : tr("Device Error");
-            m_deviceState = DEVICE_CLOSING;
+           setDeviceState(DEVICE_CLOSING);
             QMessageBox::critical(this, heading, m_device->errorString());
             // this will finally close the device too;
             controlPanel->closeDevice();

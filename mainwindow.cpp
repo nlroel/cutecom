@@ -463,8 +463,6 @@ QString MainWindow::deviceStateToString(DeviceState state)
 void MainWindow::disableInput()
 {
     m_input_edit->setEnabled(false);
-    controlPanel->m_bt_open->setFocus();
-    controlPanel->m_combo_device->setEnabled(true);
     m_bt_sendfile->setEnabled(false);
     m_command_history->setEnabled(false);
 }
@@ -480,6 +478,8 @@ void MainWindow::closeDevice()
     m_device->close();
     setDeviceState(DEVICE_CLOSED);
     disableInput();
+    controlPanel->m_bt_open->setFocus();
+    controlPanel->m_combo_device->setEnabled(true);
     if (m_logFile.isOpen()) {
         m_logFile.flush();
         m_logFile.close();

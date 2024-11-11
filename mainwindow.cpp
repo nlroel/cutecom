@@ -595,7 +595,7 @@ void MainWindow::applyLineTermination(Settings::LineTerminator lt)
 {
     // Update the line termination chooser combobox
     if (lt != m_combo_lineterm->currentData()) {
-        int index = m_combo_lineterm->findData((lt > Settings::HEX) ? Settings::LF : lt);
+        int index = m_combo_lineterm->findData(QVariant::fromValue((lt > Settings::HEX) ? Settings::LF : lt));
         if (index != -1) {
             m_combo_lineterm->setCurrentIndex(index);
         }

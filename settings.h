@@ -30,6 +30,13 @@ class Settings : public QObject
     Q_OBJECT
 
 public:
+    enum LineTerminator { LF = 0, CR, CRLF, NONE, HEX };
+    Q_ENUMS(LineTerminator)
+
+    enum Protocol { PLAIN, SCRIPT, XMODEM, YMODEM, ZMODEM, ONEKXMODEM, PROTOCOL_MAX };
+    Q_ENUMS(Protocol)
+
+
     enum Options {
         Device,
         BaudRate,
@@ -65,6 +72,7 @@ public:
         QSerialPort::StopBits stopBits;
         QSerialPort::FlowControl flowControl;
         QIODevice::OpenModeFlag openMode;
+        Settings::LineTerminator lineEnd;
         bool showCtrlCharacters;
         bool showTimestamp;
         QStringList command_history;
@@ -75,12 +83,6 @@ public:
         quint16 tcpLocalPort;
         bool autoReconnect;
     };
-
-    enum LineTerminator { LF = 0, CR, CRLF, NONE, HEX };
-    Q_ENUMS(LineTerminator)
-
-    enum Protocol { PLAIN, SCRIPT, XMODEM, YMODEM, ZMODEM, ONEKXMODEM, PROTOCOL_MAX };
-    Q_ENUMS(Protocol)
 
     explicit Settings(QObject *parent = nullptr);
     void readSettings(const QString &session);
@@ -94,8 +96,6 @@ public:
     QByteArray getWindowState() const;
 
     QString getLogFileLocation() const;
-
-    Settings::LineTerminator getLineTerminator() const;
 
     quint8 getCharacterDelay() const { return m_character_delay; }
 
@@ -130,7 +130,6 @@ private:
      * @brief m_sendingStartDir
      */
     QString m_sendingStartDir;
-    Settings::LineTerminator m_lineterm;
 
     /**
      * This holds the last protocol selected for

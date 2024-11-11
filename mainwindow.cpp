@@ -148,10 +148,11 @@ MainWindow::MainWindow(QWidget *parent, const QString &session)
     });
 
     fillLineTerminationChooser();
-    setLineTermination(m_settings->getLineTerminator());
+    applyLineTermination(m_settings->getCurrentSession().lineEnd);
     connect(m_combo_lineterm, &QComboBox::currentIndexChanged, [=]() {
         auto lt = m_combo_lineterm->currentData().value<Settings::LineTerminator>();
-        setLineTermination(lt);
+        m_settings->settingChanged(Settings::LineTermination, lt);
+        applyLineTermination(lt);
     });
 
     fillProtocolChooser(m_settings->getProtocol());
@@ -588,11 +589,9 @@ void MainWindow::fillLineTerminationChooser()
     m_combo_lineterm->addItem(QStringLiteral("Hex"), QVariant::fromValue(Settings::HEX));
     m_combo_lineterm->setItemData(m_combo_lineterm->findData(Settings::HEX),
                                   tr("Mixed Hex/ASCII:\n\"ABC\"444546\"GHI\"4a4b4c"), Qt::ToolTipRole);
-
-
 }
 
-void MainWindow::setLineTermination(Settings::LineTerminator lt)
+void MainWindow::applyLineTermination(Settings::LineTerminator lt)
 {
     // Update the line termination chooser combobox
     if (lt != m_combo_lineterm->currentData()) {
@@ -613,8 +612,6 @@ void MainWindow::setLineTermination(Settings::LineTerminator lt)
 
     // inform CtrlCharactersPopup widget about this change
     m_ctrlCharactersPopup->setHexInsertionMode(Settings::LineTerminator::HEX == lt);
-
-    m_settings->settingChanged(Settings::LineTermination, lt);
 }
 
 /**
@@ -1023,6 +1020,8 @@ void MainWindow::switchSession(const QString &session)
         closeDevice();
     m_settings->settingChanged(Settings::CurrentSession, session);
     controlPanel->applySessionSettings(m_settings->getCurrentSession());
+
+    applyLineTermination(m_settings->getCurrentSession().lineEnd);
     m_command_history->clear();
     QStringList history = m_settings->getCurrentSession().command_history;
     if (!history.empty()) {

@@ -61,7 +61,7 @@ private:
     void saveCommandHistory();
     void disableInput();
     void setDeviceState(DeviceState state);
-    void setLineTermination(Settings::LineTerminator lt);
+    void applyLineTermination(Settings::LineTerminator lt);
     QString deviceStateToString(DeviceState state);
     QString serialPortErrorToString(QSerialPort::SerialPortError error);
 

@@ -147,7 +147,12 @@ MainWindow::MainWindow(QWidget *parent, const QString &session)
         removeSelected->setVisible(false);
     });
 
-    fillLineTerminationChooser(m_settings->getLineTerminator());
+    fillLineTerminationChooser();
+    setLineTermination(m_settings->getLineTerminator());
+    connect(m_combo_lineterm, &QComboBox::currentIndexChanged, [=]() {
+        auto lt = m_combo_lineterm->currentData().value<Settings::LineTerminator>();
+        setLineTermination(lt);
+    });
 
     fillProtocolChooser(m_settings->getProtocol());
 
@@ -574,7 +579,7 @@ void MainWindow::toggleLogging(bool start)
     }
 }
 
-void MainWindow::fillLineTerminationChooser(const Settings::LineTerminator setting)
+void MainWindow::fillLineTerminationChooser()
 {
     m_combo_lineterm->addItem(QStringLiteral("LF"), QVariant::fromValue(Settings::LF));
     m_combo_lineterm->addItem(QStringLiteral("CR"), QVariant::fromValue(Settings::CR));
@@ -584,31 +589,32 @@ void MainWindow::fillLineTerminationChooser(const Settings::LineTerminator setti
     m_combo_lineterm->setItemData(m_combo_lineterm->findData(Settings::HEX),
                                   tr("Mixed Hex/ASCII:\n\"ABC\"444546\"GHI\"4a4b4c"), Qt::ToolTipRole);
 
-    int index = m_combo_lineterm->findData((setting > Settings::HEX) ? Settings::LF : setting);
-    if (index != -1) {
-        m_combo_lineterm->setCurrentIndex(index);
-        if (setting == Settings::CR) {
-            m_output_display->setLinebreakChar("\r");
-        } else {
-            m_output_display->setLinebreakChar("\n");
+
+}
+
+void MainWindow::setLineTermination(Settings::LineTerminator lt)
+{
+    // Update the line termination chooser combobox
+    if (lt != m_combo_lineterm->currentData()) {
+        int index = m_combo_lineterm->findData((lt > Settings::HEX) ? Settings::LF : lt);
+        if (index != -1) {
+            m_combo_lineterm->setCurrentIndex(index);
         }
     }
+
     /* Assumption:
        If the connected device expects CR ('\r') as line termination, it will send CR as line
        termination as well. Setup the DataDisplay to break lines on CR instaed of LF accordingly */
-    connect(m_combo_lineterm, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), [=]() {
-        auto currentValue = m_combo_lineterm->currentData().value<Settings::LineTerminator>();
-        if (Settings::LineTerminator::CR == currentValue) {
-            m_output_display->setLinebreakChar("\r");
-        } else {
-            m_output_display->setLinebreakChar("\n");
-        }
+    if (lt == Settings::CR) {
+        m_output_display->setLinebreakChar("\r");
+    } else {
+        m_output_display->setLinebreakChar("\n");
+    }
 
-        // inform CtrlCharactersPopup widget about this change
-        m_ctrlCharactersPopup->setHexInsertionMode(Settings::LineTerminator::HEX == currentValue);
+    // inform CtrlCharactersPopup widget about this change
+    m_ctrlCharactersPopup->setHexInsertionMode(Settings::LineTerminator::HEX == lt);
 
-        m_settings->settingChanged(Settings::LineTermination, currentValue);
-    });
+    m_settings->settingChanged(Settings::LineTermination, lt);
 }
 
 /**

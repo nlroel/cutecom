@@ -61,6 +61,7 @@ private:
     void saveCommandHistory();
     void disableInput();
     void setDeviceState(DeviceState state);
+    void setLineTermination(Settings::LineTerminator lt);
     QString deviceStateToString(DeviceState state);
     QString serialPortErrorToString(QSerialPort::SerialPortError error);
 
@@ -96,7 +97,7 @@ protected slots:
 
 private:
     void toggleLogging(bool start);
-    void fillLineTerminationChooser(const Settings::LineTerminator setting = Settings::LF);
+    void fillLineTerminationChooser();
     void fillProtocolChooser(const Settings::Protocol setting = Settings::PLAIN);
     void killSz();
     void switchSession(const QString &session);

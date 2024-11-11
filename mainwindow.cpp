@@ -403,8 +403,8 @@ void MainWindow::openDevice()
             m_command_history->setEnabled(true);
         }
     } else if (m_deviceState != DEVICE_RECONNECT) {
-       controlPanel->closeDeviceExtern();
-       handleError(m_device->error());
+        controlPanel->closeDeviceExtern();
+        handleError(m_device->error());
     }
 }
 
@@ -517,7 +517,8 @@ void MainWindow::handleError(QSerialPort::SerialPortError error)
             msgBox.setTextFormat(Qt::RichText);
             msgBox.setWindowTitle(heading);
             msgBox.setText(tr("Error: %1").arg(serialPortErrorToString(m_device->error())));
-            msgBox.setInformativeText(tr("<a href=\"%1\">Get Help!</a>").arg("https://gitlab.com/cutecom/cutecom#faq/"));
+            msgBox.setInformativeText(
+                tr("<a href=\"%1\">Get Help!</a>").arg("https://gitlab.com/cutecom/cutecom#faq/"));
             msgBox.exec();
             // this will finally close the device too;
             controlPanel->closeDevice();

@@ -1016,8 +1016,10 @@ void MainWindow::killSz()
 
 void MainWindow::switchSession(const QString &session)
 {
-    if (m_device->isOpen())
+    if (m_device->isOpen()) {
         closeDevice();
+        controlPanel->closeDevice();
+    }
     m_settings->settingChanged(Settings::CurrentSession, session);
     controlPanel->applySessionSettings(m_settings->getCurrentSession());
 

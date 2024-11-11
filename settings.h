@@ -36,7 +36,6 @@ public:
     enum Protocol { PLAIN, SCRIPT, XMODEM, YMODEM, ZMODEM, ONEKXMODEM, PROTOCOL_MAX };
     Q_ENUMS(Protocol)
 
-
     enum Options {
         Device,
         BaudRate,

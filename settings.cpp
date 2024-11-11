@@ -192,8 +192,8 @@ void Settings::readSessionSettings(QSettings &settings)
                                ? static_cast<QIODevice::OpenModeFlag>(value)
                                : QIODevice::ReadWrite;
         session.lineEnd = (readUIntSetting(settings, QStringLiteral("LineEnd"), &value))
-                                ? static_cast<Settings::LineTerminator>(value)
-                                : Settings::LF;
+                              ? static_cast<Settings::LineTerminator>(value)
+                              : Settings::LF;
         // the recovering default for the device its Linux specific but I can live with that
         session.device = settings.value("Device", QStringLiteral("/dev/ttyUSB0")).toString();
         session.showCtrlCharacters = settings.value("showCtrlCharacters", false).toBool();

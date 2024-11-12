@@ -85,8 +85,7 @@ void Settings::settingChanged(Settings::Options option, QVariant setting)
         sessionSettings = false;
         break;
     case LineTermination:
-        m_lineterm = setting.value<LineTerminator>();
-        sessionSettings = false;
+        session.lineEnd = static_cast<Settings::LineTerminator>(setting.toInt());
         break;
     case CharacterDelay:
         m_character_delay = setting.toUInt();
@@ -127,8 +126,8 @@ void Settings::settingChanged(Settings::Options option, QVariant setting)
     default:
         break;
     }
-    m_sessions.insert(m_current_session, session);
     if (sessionSettings) {
+        m_sessions.insert(m_current_session, session);
         saveSessionSettings();
         emit sessionChanged(getCurrentSession());
     } else {
@@ -192,6 +191,9 @@ void Settings::readSessionSettings(QSettings &settings)
         session.openMode = (readUIntSetting(settings, QStringLiteral("OpenMode"), &value))
                                ? static_cast<QIODevice::OpenModeFlag>(value)
                                : QIODevice::ReadWrite;
+        session.lineEnd = (readUIntSetting(settings, QStringLiteral("LineEnd"), &value))
+                              ? static_cast<Settings::LineTerminator>(value)
+                              : Settings::LF;
         // the recovering default for the device its Linux specific but I can live with that
         session.device = settings.value("Device", QStringLiteral("/dev/ttyUSB0")).toString();
         session.showCtrlCharacters = settings.value("showCtrlCharacters", false).toBool();
@@ -247,9 +249,6 @@ void Settings::readSettings(const QString &session)
         m_logFileLocation = QDir::homePath() + QDir::separator() + QStringLiteral("cutecom.log");
     }
 
-    m_lineterm = static_cast<Settings::LineTerminator>(
-        settings.value("LineTerminator", QVariant::fromValue(Settings::LF)).toUInt());
-
     m_protocol
         = static_cast<Settings::Protocol>(settings.value("Protocol", QVariant::fromValue(Settings::PLAIN)).toUInt());
 
@@ -296,8 +295,6 @@ void Settings::saveGenericSettings()
     else
         settings.setValue("session", DEFAULT_SESSION_NAME);
 
-    settings.setValue("LineTerminator", m_lineterm);
-
     settings.setValue("CharacterDelay", m_character_delay);
 
     settings.setValue("Protocol", m_protocol);
@@ -326,6 +323,7 @@ void Settings::saveSessionSettings()
             settings.setValue("StopBits", session.stopBits);
             settings.setValue("FlowControl", session.flowControl);
             settings.setValue("OpenMode", session.openMode);
+            settings.setValue("LineEnd", session.lineEnd);
             settings.setValue("Device", session.device);
             settings.setValue("showCtrlCharacters", session.showCtrlCharacters);
             settings.setValue("showTimestamp", session.showTimestamp);
@@ -374,8 +372,6 @@ void Settings::renameSession(const QString &source, const QString &destination)
 }
 
 QString Settings::getLogFileLocation() const { return m_logFileLocation; }
-
-Settings::LineTerminator Settings::getLineTerminator() const { return m_lineterm; }
 
 QList<QString> Settings::getSessionNames() const
 {

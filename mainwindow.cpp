@@ -194,10 +194,7 @@ MainWindow::MainWindow(QWidget *parent, const QString &session)
 
     connect(controlPanel, &ControlPanel::openDeviceClicked, this, &MainWindow::openDevice);
     connect(controlPanel, &ControlPanel::closeDeviceClicked, this, &MainWindow::closeDevice);
-    connect(m_device,
-            reinterpret_cast<void (QSerialPort::*)(QSerialPort::SerialPortError serialPortError) const>(
-                &QSerialPort::error),
-            this, &MainWindow::handleError);
+    connect(m_device, &QSerialPort::errorOccurred, this, &MainWindow::handleError);
     connect(m_device, &QSerialPort::readyRead, this, &MainWindow::processData);
 
     m_input_edit->installEventFilter(this);
@@ -367,7 +364,6 @@ void MainWindow::openDevice()
     }
 
     m_device->setPortName(session.device);
-    setDeviceState(DEVICE_OPENING);
     if (m_device->open(session.openMode)) {
         m_reconnectTimer.stop();
         setDeviceState(DEVICE_OPEN);
@@ -406,16 +402,9 @@ void MainWindow::openDevice()
             m_bt_sendfile->setEnabled(true);
             m_command_history->setEnabled(true);
         }
-    } else {
-        QMessageBox msgBox;
-        msgBox.setIcon(QMessageBox::Warning);
-        msgBox.setTextFormat(Qt::RichText);
-        msgBox.setWindowTitle(tr("Opening not possible."));
-        msgBox.setText(tr("Error: %1").arg(serialPortErrorToString(m_device->error())));
-        msgBox.setInformativeText(tr("<a href=\"%1\">Get Help!</a>").arg("https://gitlab.com/cutecom/cutecom#faq/"));
-        msgBox.exec();
-        setDeviceState(DEVICE_CLOSED);
+    } else if (m_deviceState != DEVICE_RECONNECT) {
         controlPanel->closeDeviceExtern();
+        handleError(m_device->error());
     }
 }
 
@@ -474,8 +463,6 @@ QString MainWindow::deviceStateToString(DeviceState state)
 void MainWindow::disableInput()
 {
     m_input_edit->setEnabled(false);
-    controlPanel->m_bt_open->setFocus();
-    controlPanel->m_combo_device->setEnabled(true);
     m_bt_sendfile->setEnabled(false);
     m_command_history->setEnabled(false);
 }
@@ -491,6 +478,8 @@ void MainWindow::closeDevice()
     m_device->close();
     setDeviceState(DEVICE_CLOSED);
     disableInput();
+    controlPanel->m_bt_open->setFocus();
+    controlPanel->m_combo_device->setEnabled(true);
     if (m_logFile.isOpen()) {
         m_logFile.flush();
         m_logFile.close();
@@ -509,7 +498,7 @@ void MainWindow::handleError(QSerialPort::SerialPortError error)
         return;
     } else if (m_deviceState == DEVICE_OPEN || m_deviceState == DEVICE_OPENING || m_deviceState == DEVICE_RECONNECT) {
         if (m_settings->getCurrentSession().autoReconnect) {
-            m_deviceState = DEVICE_RECONNECT;
+            setDeviceState(DEVICE_RECONNECT);
             disableInput();
             if (m_device->isOpen()) { // close the device if it was opened but
                 m_device->close();
@@ -519,9 +508,18 @@ void MainWindow::handleError(QSerialPort::SerialPortError error)
             // on hot unplug of usb2serial adapters, multiple errors will be
             // reported which is of no importance to the users.
             // reporting it once should be enough
+            setDeviceState(DEVICE_CLOSING);
+
             QString heading = (m_deviceState == DEVICE_OPENING) ? tr("Error opening device") : tr("Device Error");
-            m_deviceState = DEVICE_CLOSING;
-            QMessageBox::critical(this, heading, m_device->errorString());
+
+            QMessageBox msgBox;
+            msgBox.setIcon(QMessageBox::Critical);
+            msgBox.setTextFormat(Qt::RichText);
+            msgBox.setWindowTitle(heading);
+            msgBox.setText(tr("Error: %1").arg(serialPortErrorToString(m_device->error())));
+            msgBox.setInformativeText(
+                tr("<a href=\"%1\">Get Help!</a>").arg("https://gitlab.com/cutecom/cutecom#faq/"));
+            msgBox.exec();
             // this will finally close the device too;
             controlPanel->closeDevice();
         }

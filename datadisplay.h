@@ -64,12 +64,13 @@ public:
 
     QTextDocument *getTextDocument();
 
+    void setupTextFormats(QFont *sample_font = NULL);
+
 private:
     void find(const QString &, QTextDocument::FindFlags);
     void insertSpaces(QString &data, int step = 1);
     bool formatHexData(const QByteArray &inData);
     void constructDisplayLine(const QByteArray &inData);
-    void setupTextFormats();
 
     DataDisplayPrivate *m_dataDisplay;
 

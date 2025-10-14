@@ -313,6 +313,7 @@
      <string>Edit</string>
     </property>
     <addaction name="actionFind"/>
+    <addaction name="actionFont"/>
    </widget>
    <widget class="QMenu" name="menuPlugins">
     <property name="title">
@@ -366,6 +367,11 @@
   <action name="actionFind">
    <property name="text">
     <string>Find</string>
+   </property>
+  </action>
+  <action name="actionFont">
+   <property name="text">
+    <string>Font</string>
    </property>
   </action>
   <action name="m_actionPluginMacros">

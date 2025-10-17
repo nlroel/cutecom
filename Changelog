@@ -1,5 +1,6 @@
 0.60.0, TBA , 2023
 -ported to Qt6
+-implemented font setup
 
 0.51.0, September 1, 2018
 -moved repository to a new home

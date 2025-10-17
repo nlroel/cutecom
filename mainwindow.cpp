@@ -34,6 +34,7 @@
 #include <QCompleter>
 #include <QDialog>
 #include <QFileDialog>
+#include <QFontDialog>
 #include <QMessageBox>
 #include <QProgressDialog>
 #include <QResizeEvent>
@@ -235,6 +236,8 @@ MainWindow::MainWindow(QWidget *parent, const QString &session)
 
     actionFind->setShortcut(QKeySequence::Find);
     connect(actionFind, &QAction::triggered, m_output_display, &DataDisplay::startSearch);
+
+    connect(actionFont, &QAction::triggered, this, &MainWindow::setupFont);
 
     connect(actionAbout_CuteCom, &QAction::triggered, this, &MainWindow::showAboutMsg);
     connect(actionAbout_Qt, &QAction::triggered, &QApplication::aboutQt);
@@ -550,6 +553,13 @@ void MainWindow::printDeviceInfo()
              << info.portName();
     qDebug() << m_device->baudRate() << " : " << m_device->dataBits() << "-" << m_device->parity() << "-"
              << m_device->stopBits() << " # " << m_device->flowControl();
+}
+
+void MainWindow::setupFont()
+{
+    QFont new_font = QFontDialog::getFont(0, this->m_command_history->font());
+    this->m_command_history->setFont(new_font);
+    this->m_output_display->setupTextFormats(&new_font);
 }
 
 void MainWindow::toggleLogging(bool start)

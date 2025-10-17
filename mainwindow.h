@@ -102,6 +102,7 @@ private:
     void killSz();
     void switchSession(const QString &session);
     void updateCommandHistory();
+    void setupFont();
 
     ControlPanel *controlPanel;
     SessionManager *m_sessionManager;

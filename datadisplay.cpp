@@ -44,6 +44,9 @@ DataDisplay::DataDisplay(QWidget *parent)
     , m_linebreakChar('\n')
     , m_previous_ended_with_nl(true)
     , m_redisplay(false)
+    , m_format_data(NULL)
+    , m_format_ascii(NULL)
+    , m_format_hex(NULL)
 {
     setupTextFormats();
     m_timestamps = m_dataDisplay->timestamps();
@@ -367,7 +370,7 @@ void DataDisplay::startSearch() { m_searchPanel->showPanel(true); }
  * different sections of the data differently
  * \brief OutputTerminal::setupTextFormats
  */
-void DataDisplay::setupTextFormats()
+void DataDisplay::setupTextFormats(QFont *sample_font)
 {
     // ToDo make this changeable via settings
 
@@ -377,8 +380,29 @@ void DataDisplay::setupTextFormats()
     QColor col = palette.color(QPalette::WindowText);
     format.setForeground(col);
     QFont font;
-    font.setFamily(font.defaultFamily());
-    font.setPointSize(10);
+
+    if (sample_font) {
+        font = *sample_font;
+    } else {
+        font.setFamily(font.defaultFamily());
+        font.setPointSize(10);
+    }
+
+    if (m_format_data) {
+        delete m_format_data;
+        m_format_data = NULL;
+    }
+
+    if (m_format_hex) {
+        delete m_format_hex;
+        m_format_hex = NULL;
+    }
+
+    if (m_format_ascii) {
+        delete m_format_ascii;
+        m_format_ascii = NULL;
+    }
+
     format.setFont(font);
     m_format_data = new QTextCharFormat(format);
     //    qDebug() << m_format_data->foreground();
@@ -389,11 +413,7 @@ void DataDisplay::setupTextFormats()
 
     col = palette.color(QPalette::WindowText);
     format.setForeground(col);
-    font = QFont("Monospace");
-    font.setStyleHint(QFont::Courier);
-    font.setPointSize(10);
-    //    font.setFixedPitch(true);
-    //    font.setKerning(false);
+
     format.setFont(font);
     m_format_hex = new QTextCharFormat(format);
 

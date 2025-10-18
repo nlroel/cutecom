@@ -99,6 +99,7 @@ private:
     void toggleLogging(bool start);
     void fillLineTerminationChooser();
     void fillProtocolChooser(const Settings::Protocol setting = Settings::PLAIN);
+    void fillCrcChooser();
     void killSz();
     void switchSession(const QString &session);
     void updateCommandHistory();

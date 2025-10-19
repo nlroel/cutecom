@@ -222,6 +222,11 @@ MainWindow::MainWindow(QWidget *parent, const QString &session)
             controlPanel->closeDevice();
         }
     });
+    // stop the timer if the connection is explicitely closed
+    connect(controlPanel, &ControlPanel::closeDeviceClicked, this, [=]() {
+            m_reconnectTimer.stop();
+    });
+
 
     // tie the control panel's edit and this window's information label together
     m_lb_logfile->setText(m_settings->getLogFileLocation());

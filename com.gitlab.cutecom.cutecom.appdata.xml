@@ -50,4 +50,11 @@
     <release version="0.51.0" date="2018-01-12" urgency="low">
     </release>
   </releases>
+  <keywords>
+    <keyword>serial terminal</keyword>
+    <keyword>gui terminal</keyword>
+    <keyword>terminal emulator</keyword>
+    <keyword>graphical serial communication</keyword>
+    <keyword>serial console</keyword>
+  </keywords>
 </component>
